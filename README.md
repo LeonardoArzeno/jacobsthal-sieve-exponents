@@ -1,7 +1,7 @@
 # Improved Unconditional Exponents for the Goldbach and Shifted-Prime Jacobsthal Functions
 
 **Author:** Leonardo Arzeno ([ORCID: 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
-**Version:** `v2.0.0` (December 20, 2026)  
+**Version:** `v2.1.0` (December 20, 2026)  
 **Preprint:** [`paper/jacobsthal_exponents.pdf`](paper/jacobsthal_exponents.pdf) (18 pages; LaTeX source [`paper/jacobsthal_exponents.tex`](paper/jacobsthal_exponents.tex))  
 **MSC 2020:** Primary 11N36; Secondary 11N35, 11P32, 11A07
 
@@ -49,6 +49,9 @@ This repository accompanies the preprint *"Improved Unconditional Exponents for 
 | [`scripts/verify_semiprime_q3_eq_1_output.txt`](scripts/verify_semiprime_q3_eq_1_output.txt) | Exact recorded UTF-8 output of `verify_semiprime_q3_eq_1.py` |
 | [`scripts/certify_all_exponents.py`](scripts/certify_all_exponents.py) | Standalone continuum box-bound certifier for Theorem 1.3 (rough shifted primes) and exact rational verifier for Theorem 1.4 (3D prime volume) |
 | [`scripts/certify_all_exponents_output.txt`](scripts/certify_all_exponents_output.txt) | Exact recorded UTF-8 output of `certify_all_exponents.py` |
+| [`scripts/verify_primorial_j2.py`](scripts/verify_primorial_j2.py) | Exact computation of primorial-wheel $j_1(P_r)$ and $j_2(P_r)$ for $r=1\dots 8$ ($P_8 = 9{,}699{,}690$, `v2.1.0`) |
+| [`scripts/verify_primorial_j2_output.txt`](scripts/verify_primorial_j2_output.txt) | Exact recorded UTF-8 output of `verify_primorial_j2.py` |
+| [`lean/JacobsthalMirror2D.lean`](lean/JacobsthalMirror2D.lean) | Lean 4 verification (`EXIT: 0`, zero `sorry`) of the 2D primorial-wheel mirror criterion `jacobsthal2D_mirror_implies_twin` (`v2.1.0`) |
 
 ### Running all verifiers
 

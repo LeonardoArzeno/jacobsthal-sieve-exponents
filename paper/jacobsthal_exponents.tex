@@ -1467,15 +1467,31 @@ enlarging the sifted set to $\cM^*(\varpi)$ multiplies the derivative at
 $u = 1/4^-$ by $\omega(4)/(1/4) \approx 2.244$ ($71.8 > 36.12$), explaining why
 Theorem~\ref{thm:rough-union}(a) breaks $4 + \eps$ down to $3.55$ with
 Bombieri--Vinogradov alone.
-\item \emph{Arbitrary two-residue covers and circle-counting limits.}
+\item \emph{Arbitrary two-residue covers, primorial-wheel $j_2(P_r)$, and circle-counting limits.}
 Replacing fixed shifts by arbitrary forbidden pairs $\{r_p, s_p\} \pmod p$
 yields the two-residue covering problem $j_2(P_r)$, governed by the
 two-dimensional Diamond--Halberstam--Richert lower sieve
-($\beta_2 = 4.26645\dots$)~\cite{DiamondHalberstam2008}; heuristically,
-adapting the BBMST distortion method~\cite{BBMST2022} via the additive large
-sieve encounters a $\sqrt{\log Q}$ variance growth on dyadic blocks for
-$\kappa = 2$. Likewise, weighting $n$ by the circle representation count
-$r_2(n) = 4(1 * \chi_4)(n)$ (which enjoys level of distribution $2/3$ in
+($\beta_2 = 4.26645\dots$)~\cite{DiamondHalberstam2008}. On the canonical
+twin-prime wheel $\Z/P_r\Z$ ($P_r = \prod_{i=1}^r p_i$, forbidding $d$ odd
+and $d \equiv \pm 1 \pmod{p_i}$ for $2 \le i \le r$), the elementary mirror
+criterion verified formally in Lean~4 (\texttt{lean/JacobsthalMirror2D.lean},
+\texttt{jacobsthal2D\_mirror\_implies\_twin}, zero \texttt{sorry}) states that
+any bound $j_2(P_r) \le (p_r + 1)^2 - p_r - 3$ forces a twin prime pair inside
+$(p_r, (p_r + 1)^2)$. Direct enumeration up to $P_8 = 9{,}699{,}690$
+(\texttt{scripts/verify\_primorial\_j2.py}) yields the exact tuples
+$(r,\, p_r,\, j_1(P_r),\, j_2(P_r),\, p_{r+1}^2 - p_r - 1)$:
+\begin{align*}
+  &(3, 5, 6, 12, 43),\quad (4, 7, 10, 30, 113),\quad (5, 11, 14, 42, 157),\\
+  &(6, 13, 22, 66, 275),\quad (7, 17, 26, 108, 343),\quad (8, 19, 34, 150, 509),
+\end{align*}
+closely tracking the Cram\'er prediction $p_r(\log p_r)^2/(2C_2)$ ($124.8$ at
+$r = 8$) and staying well below the mirror $p_{r+1}^2 - p_r - 1$, whereas the
+two-dimensional sifting limit $\beta_2 = 4.26645\dots$ still leaves
+unconditional upper bounds at $p_r^{\beta_2}$ rather than $p_r^2$.
+Heuristically, adapting the BBMST distortion method~\cite{BBMST2022} via the
+additive large sieve encounters a $\sqrt{\log Q}$ variance growth on dyadic
+blocks for $\kappa = 2$. Likewise, weighting $n$ by the circle representation
+count $r_2(n) = 4(1 * \chi_4)(n)$ (which enjoys level of distribution $2/3$ in
 arithmetic progressions; see Smith~\cite{Smith1968}) produces two roots
 $x \equiv \pm i y \pmod q$ for each $q \equiv 1 \pmod 4$, restoring effective
 dimension $\kappa_1 = \frac{1}{2}\cdot 2 = 1$ and combined dimension
