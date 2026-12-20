@@ -2,10 +2,10 @@
 
 **Author:** Leonardo Arzeno ([ORCID: 0009-0006-0536-4673](https://orcid.org/0009-0006-0536-4673))  
 **Version:** `v2.1.0` (December 20, 2026)  
-**Preprint:** [`paper/jacobsthal_exponents.pdf`](paper/jacobsthal_exponents.pdf) (18 pages; LaTeX source [`paper/jacobsthal_exponents.tex`](paper/jacobsthal_exponents.tex))  
+**Preprint:** [`paper/jacobsthal_exponents.pdf`](paper/jacobsthal_exponents.pdf) (19 pages; LaTeX source [`paper/jacobsthal_exponents.tex`](paper/jacobsthal_exponents.tex))  
 **MSC 2020:** Primary 11N36; Secondary 11N35, 11P32, 11A07
 
-**Zenodo:** all versions [10.5281/zenodo.25442554](https://doi.org/10.5281/zenodo.25442554) · version `v2.0.0` [10.5281/zenodo.25445383](https://doi.org/10.5281/zenodo.25445383) ([record](https://zenodo.org/records/25445383)) · version `v1.0.0` [10.5281/zenodo.25442555](https://doi.org/10.5281/zenodo.25442555) ([record](https://zenodo.org/records/25442555)).
+**Zenodo:** all versions [10.5281/zenodo.25442554](https://doi.org/10.5281/zenodo.25442554) · version `v2.1.0` [10.5281/zenodo.25453190](https://doi.org/10.5281/zenodo.25453190) ([record](https://zenodo.org/records/25453190)) · version `v2.0.0` [10.5281/zenodo.25445383](https://doi.org/10.5281/zenodo.25445383) ([record](https://zenodo.org/records/25445383)) · version `v1.0.0` [10.5281/zenodo.25442555](https://doi.org/10.5281/zenodo.25442555) ([record](https://zenodo.org/records/25442555)).
 
 | Zenodo file | Size (bytes) | md5 | Version |
 | --- | --- | --- | --- |
