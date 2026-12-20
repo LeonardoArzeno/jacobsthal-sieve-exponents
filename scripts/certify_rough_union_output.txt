@@ -1,0 +1,33 @@
+[FINITE-N SANITY CHECK] N=50000, shift=2, z0=20, z1=50:
+  S(M*+2, z1) = 1275 == S(M*+2, z0) - S(B, z1) = 1593 - 318 [EXACT MATCH]
+  Disjoint partition |M*| = 6913 == primes (5118) + composites (1795) [EXACT MATCH]
+
+Building certified linear-sieve & Buchstab omega(t) tables (dt=ds=0.0002)...
+  Sanity check omega(3) in [0.564345, 0.564416] (exact=0.564382)
+  Sanity check omega(5) in [0.561413, 0.561496]
+
+=== THEOREM 1.1(a): PURE BOMBIERI-VINOGRADOV (theta = 1/2, ZERO KLOOSTERMANIA) ===
+  u_sw = 0.1740 (> z_* = 1/6), varpi_BV = 0.2820 (1/varpi = 3.54610 < 3.55)
+  1-line check: (om(1/w)/w)*(1+log(1/(2u)-1)) >= 3.237311 > om(1/u)/u <= 3.227018
+  L_total_lo = 4.994391, SW_hi = 4.953220, MARGIN = +0.041171 [CERTIFIED PASS]
+
+[CERTIFIED Goldbach C_sw] z0=0.10, th0_lo=0.570469 (continuum box min over 40^3 simplex)
+  ub0_hi = 5.616091, sub_lo = 2.174066  ==>  C_sw^GB <= 3.442024
+
+=== THEOREM 1.1(b): GOLDBACH M*(0.3260) ==> J(k) << k^3.06748 (k^3.07) ===
+  Prime 3-step (N_grid=180, sub=2, u0=0.080295, L0_lo=6.992349):
+  u_sw = 0.203500 (> z_* = 0.1953125), C_sw_hi = 3.4421 (> 3.442024)
+  L_prime_lo = 2.141165, L_comp_lo = 1.444683, SW_hi = 3.551232
+  CERTIFIED MARGIN = +0.034617 (> 0.02) [CERTIFIED PASS]
+
+=== THEOREM 1.1(c): FIXED SHIFT M*(0.3370) ==> J^(2h)(k) <<_h k^2.96736 (k^2.97 < k^3!) ===
+  Prime 3-step (N_grid=220, sub=2, u0=0.080682, L0_lo=6.958851):
+  u_sw = 0.206818 (> z_* = 0.200000), C_sw = 10/3 (Pascadi Prop. 5.2 on <=1/3, Q3=1 on [1/3, 0.337])
+  L_prime_lo = 2.166530, L_comp_lo = 1.333517, SW_hi = 3.460677
+  CERTIFIED MARGIN = +0.039370 (> 0.02) [CERTIFIED PASS]
+  P2-P2 property: 3 * 0.3370 = 1.0110 > 1 ==> n in P_2 AND n + 2h in P_2!
+
+================ FINAL CERTIFIED SUMMARY FOR THEOREM 1.1 ================
+  Theorem 1.1(a) Pure BV only:      varpi = 0.2820  ==>  J(k), J^(2h)(k) << k^3.55  (margin +0.041171)
+  Theorem 1.1(b) Goldbach M*(w):    varpi = 0.3260  ==>  J(k)            << k^3.07  (margin +0.034617)
+  Theorem 1.1(c) Fixed-shift M*(w): varpi = 0.3370  ==>  J^(2h)(k)       << k^2.97  (margin +0.039370)

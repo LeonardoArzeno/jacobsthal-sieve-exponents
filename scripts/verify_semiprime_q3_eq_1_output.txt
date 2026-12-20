@@ -1,0 +1,40 @@
+=== THEOREM 1.2(a): GOLDBACH SEMIPRIMES (Lichtman Prop. 5.2, Q3 = 1) ===
+  [PASS] Prop 5.2 (1): q1 < a - eps                         slack = +0.00001000
+  [PASS] Prop 5.2 (2): 2a + q2 < 1 - 8*eps                  slack = +0.00008000
+  [PASS] Prop 5.2 (3): th + a + q1 + 5*q2 < 2 - 15*eps      slack = +0.00067000
+  [PASS] Prop 5.2 (4): (1+2th)a + q1 + (5-2th)q2 < 2 - 15*eps slack = +0.12877383
+  [PASS] Lemma 4.6 (4.1): q1 + q2 < 2/3                     slack = +0.06919042
+  [PASS] Lemma 4.6 (4.2): q1 + 2*q2 < m + 1 - 3*eps         slack = +0.80499750
+  [PASS] Lemma 4.7 (4.3): (3/2)a + q2 < 1 - 2*eps           slack = +0.20131188
+  [PASS] Lemma 4.7 (4.4): q1 + q2 < 1 - 2*eps               slack = +0.40250375
+  [PASS] Non-BV box min q1' > 0                             slack = +0.30483750
+  [PASS] Non-BV box min q2' > 0                             slack = +0.09766625
+  [PASS] Roughness of m=p1*p2: a > varpi                    slack = +0.10374375
+  [PASS] Linear sieve parameter s = D_exp/varpi > 2         slack = +0.00092515
+  [PASS] Exponent 1/varpi < 3.35                            slack = +0.00103818
+  Summary: D = x^0.59747625, varpi = 0.2986, s = 2.000925 > 2, 1/varpi = 3.348962 < 3.35
+           Non-BV boxes satisfy q1' >= 0.304837, q2' >= 0.097666
+
+=== THEOREM 1.2(b): FIXED-SHIFT SEMIPRIMES (Pascadi Prop. 4.4, Q3 = 1) ===
+  [PASS] Prop 4.4 (1): q1 <= a - eps                        slack = +0.00000000
+  [PASS] Prop 4.4 (2): 2a + q2 <= 1 - 15*eps                slack = +0.00000000
+  [PASS] Prop 4.4 (3): 2a + 5*q2 <= 2 - 40*eps              slack = +0.00003500
+  [PASS] Proof E1 (1): (3/2)a + q2 <= 1 - 2*eps             slack = +0.18751300
+  [PASS] Proof E1 (2): q1 + q2 <= 1 - 2*eps                 slack = +0.37501400
+  [PASS] Maynard (5.1): q1 + q2 <= 2/3                      slack = +0.04168267
+  [PASS] Maynard (5.2): q1 + 2*q2 <= m + 1 - 2*eps          slack = +0.75002900
+  [PASS] Non-BV box min q1' > 0                             slack = +0.25001400
+  [PASS] Non-BV box min q2' > 0                             slack = +0.12500000
+  [PASS] Roughness of m=p1*p2: a > varpi                    slack = +0.06255000
+  [PASS] Linear sieve parameter s = D_exp/varpi > 2         slack = +0.00026884
+  [PASS] Exponent 1/varpi < 3.201                           slack = +0.00048792
+  Summary: D = x^0.62498400, varpi = 0.31245, s = 2.000269 > 2, 1/varpi = 3.200512 < 3.201
+           Non-BV boxes satisfy q1' >= 0.250014, q2' >= 0.125000
+
+=== LEMMA 3.1: CONTINUUM Q3 = 1 AUDIT OVER sigma in [0.30, 0.495] ===
+  [PASS] Verified all Prop. 5.2 (Lichtman) and Prop. 4.4 (Pascadi) hypotheses
+         and internal conditions across 42 exact rational points in [0.30, 0.495].
+  [PASS] Exact two-piece formulas confirmed: theta_tw(sig) = min((2+3*sig)/5, 1-sig),
+         theta_GB(sig) = min((57/32 + 3*sig)/5, 1-sig), and theta_tw(sig) >= 3/5 on [1/3, 3/8].
+
+ALL EXACT RATIONAL CHECKS FOR THEOREM 1.2 AND LEMMA 3.1 PASSED!

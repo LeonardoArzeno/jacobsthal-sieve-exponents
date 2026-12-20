@@ -26,6 +26,7 @@
 \newcommand{\cC}{\mathcal{C}}
 \newcommand{\cD}{\mathcal{D}}
 \newcommand{\cI}{\mathcal{I}}
+\newcommand{\cM}{\mathcal{M}}
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\fS}{\mathfrak{S}}
 \newcommand{\bvartheta}{\boldsymbol{\vartheta}}
@@ -44,7 +45,8 @@
 
 \subjclass[2020]{Primary 11N36; Secondary 11N35, 11P32, 11A07}
 \keywords{Jacobsthal function, Goldbach representations, rough shifted primes,
-linear sieve, Buchstab iteration, Chen--Iwaniec switching, triple convolutions}
+rough integers, semiprimes, linear sieve, Buchstab iteration,
+Chen--Iwaniec switching, triple convolutions, half-dimensional sieve}
 
 \begin{document}
 
@@ -54,34 +56,47 @@ For even $N \ge 26$ and squarefree $P$ with $\gcd(P,6)=1$, Salazar
 function $J(k)$, defined as the largest even $N$ for which every representation
 $N = h + (N-h)$ ($1 \le h \le N/2$) shares a prime factor with $6P$ for some $P$
 having at most $k$ prime factors not dividing $N/2$, and proved
-$k(\log k)^2 \ll J(k) \ll_\eps k^{4+\eps}$. We prove three unconditional
-improvements without $\eps$-losses, verified by continuum box bounds in
-\texttt{float64} with explicit relative safety factors $(1 \pm 10^{-11})$:
+$k(\log k)^2 \ll J(k) \ll_\eps k^{4+\eps}$. We prove unconditional bounds
+breaking exponent $3$ for fixed shifts and approaching $3$ for Goldbach, with
+no $\eps$-losses:
 \begin{enumerate}
-\item[(i)] For every sufficiently large even $N$, there are
-$\gg \fS(N)\, N / (\log N)^2$ primes $p < N$ with $\lpf(N-p) > N^{0.2810}$,
-yielding $J(k) \ll k^{3.56}$ and improving Salazar's exponent $4+\eps$ by
-more than $0.44$.
-\item[(ii)] For the parallel fixed-shift function $J^{(2h)}(k)$ ($h \in \N$),
-there are $\gg_h N / (\log N)^2$ primes $p \le N$ with
-$\lpf(p+2h) > N^{0.3031}$, yielding $J^{(2h)}(k) \ll_h k^{3.30}$.
-\item[(iii)] Using only absolute-value equidistribution for triple prime
-convolutions (with no well-factorable sieve weights), we obtain
-$\gg_h N/(\log N)^4$ integers $m = p_1 p_2 p_3 \le N$ satisfying
-$\lpf(m(m+2h)) > N^{0.26969}$, yielding $J^{(2h)}(k) \ll_h k^{3.708}$ via the
-exact rational extremizer $(146/317,\allowbreak\, 171/634,\allowbreak\, 171/634)$
-of Pascadi's triple convolution constraints.
+\item[(i)] \emph{Unified rough-set switching on $\cM^*(\varpi) := \{2 \le n \le N : \lpf(n) \ge N^\varpi\}$:}
+Partitioning $\cM^*(\varpi)$ disjointly into primes and Type~II composite slices
+$\cM_\sigma = \{p_1 m \le N : p_1 \sim N^\sigma,\, \lpf(m) \ge p_1\}$
+($\sigma \in [\varpi, 1/2]$) raises the sifted mass to
+$\omega(1/\varpi)/\varpi$ with no extra logarithmic loss while keeping a single
+Chen--Iwaniec switching upper bound $S(\cB, z_*)$ ($z_* < N^{u_{\mathrm{sw}}} < N^\varpi$).
+From the Bombieri--Vinogradov theorem alone ($\bvartheta = 1/2$, zero
+Kloostermania) this already yields $J(k) \ll k^{3.55}$ and
+$J^{(2h)}(k) \ll_h k^{3.55}$ ($\varpi = 0.2820$). Combining three-step Buchstab
+on primes with double well-factorable $Q_3 = 1$ dispersion levels on
+$\cM_\sigma$ from Lichtman (\texttt{arXiv:2309.08522}) and Pascadi
+(\texttt{arXiv:2505.00653v2}), we obtain unconditionally
+\[
+  J(k) \;\ll\; k^{3.07} \quad (\varpi = 0.3260),
+  \qquad\text{and}\qquad
+  J^{(2h)}(k) \;\ll_h\; k^{2.97} \quad (\varpi = 0.3370 > \tfrac{1}{3})
+\]
+for every fixed $h \in \N$. In the fixed-shift case, $3\varpi > 1$ implies that
+all $\gg_h N/(\log N)^2$ surviving pairs $(n, n+2h)$ simultaneously satisfy
+$n \in P_2$, $n + 2h \in P_2$, and $\lpf(n(n+2h)) > N^{0.3370}$.
+\item[(ii)] \emph{Computer-free $Q_3 = 1$ semiprime bounds:} Sifting a single
+semiprime slice $m = p_1 p_2$ at the exact peaks $\sigma_{\mathrm{GB}} = 103/256$
+and $\sigma_{\mathrm{tw}} = 3/8$ collapses the third modulus factor to $Q_3 = 1$
+and yields purely analytic bounds $J(k) \ll k^{3.35}$ ($\varpi < 153/512$) and
+$J^{(2h)}(k) \ll_h k^{3.201}$ ($\varpi < 5/16$).
+\item[(iii)] \emph{Rough shifted primes and 3D prime volumes:} Restricting to
+prime representations yields $\lpf(N-p) > N^{0.2810}$ ($J(k) \ll k^{3.56}$) and
+$\lpf(p+2h) > N^{0.3031}$ ($J^{(2h)}(k) \ll_h k^{3.30}$), while absolute-value
+equidistribution for $m = p_1 p_2 p_3$ (Pascadi's Proposition~6.3) yields
+$J^{(2h)}(k) \ll_h k^{3.708}$ with no well-factorable weights.
+\item[(iv)] \emph{Half-dimensional collapse and structural barriers:} Restricting
+supports to primes $q \equiv 3 \pmod 4$, the half-dimensional sieve with
+Bombieri--Vinogradov alone gives $J_{3\bmod 4}^{(2)}(k) \ll k(\log k)^{3/2}$.
+We also record the prime-only Bombieri--Vinogradov barrier, the
+Elliott--Halberstam parity ceiling at exponent $2$, and the limitation of
+pointwise additive fractional weights.
 \end{enumerate}
-The proofs of (i)--(ii) combine a three-step Buchstab decomposition strictly
-inside the lower-bound support $\cD^-(D)$ with the variable-level linear-sieve
-equidistribution theorems of Lichtman (uniform in $|a| < x^{1+\eps}$, with a
-self-contained verification of the degenerate factorization case $D/(Ab) < 1$
-for $\alpha = 1$) and Pascadi, together with Chen--Iwaniec switching. We also
-record why the classical Bombieri--Vinogradov theorem alone cannot improve
-Salazar's exponent $4+\eps$ within this linear-sieve framework even with
-switching, and note the structural barriers separating fixed shifts,
-arbitrary-shift two-residue covers, and the Elliott--Halberstam parity
-ceiling at exponent $2$.
 \end{abstract}
 
 \maketitle
@@ -107,7 +122,7 @@ and the associated Goldbach Jacobsthal function
   k(N,P) \le k \,\bigr\}.
 \end{equation}
 For the complete prime support $\Pi(N) := \prod_{5 \le p \le \sqrt{N}} p$,
-Salazar~\cite[eq.~(1.6)]{Salazar2026} notes that
+Salazar~\cite[eq.~(1.6)]{Salazar2026} observes that
 $g_{\Pi(N)}(N) = \one_{N-1 \text{ prime}} + \#\{\text{Goldbach pairs } p+q=N \text{ with } p \le q\}$.
 Hence $g_{\Pi(N)}(N) > 0$ implies a Goldbach representation of $N$ whenever
 $N-1$ is composite (and $g_{\Pi(N)}(N) \ge 2$ implies one unconditionally).
@@ -115,26 +130,26 @@ Since $k(N, \Pi(N)) \le \pi(\sqrt{N}) \sim 2\sqrt{N}/\log N$, one has
 $(k(N,\Pi(N))\log k(N,\Pi(N)))^2 \sim N$, so any bound of the form
 $J(k) \le (1-\eta)(k\log k)^2$ ($\eta > 0$) would already force
 $g_{\Pi(N)}(N) \ge 1$ for all sufficiently large even $N$~\cite[Proposition~7.1]{Salazar2026}.
-Using the Bombieri--Vinogradov
-theorem to produce primes $p < N$ with $\lpf(N-p) > N^\theta$ for any fixed
-$\theta < 1/4$, combined with a two-dimensional Selberg upper sieve to bound
-the loss incurred by each prime $q \mid P$ exceeding $N^\theta$,
-Salazar~\cite[Theorem~1.1]{Salazar2026} established the bounds
+Using the Bombieri--Vinogradov theorem to produce primes $p < N$ with
+$\lpf(N-p) > N^\varpi$ for any fixed $\varpi < 1/4$, combined with a
+two-dimensional Selberg upper sieve to bound the loss incurred by each prime
+$q \mid P$ exceeding $N^\varpi$, Salazar~\cite[Theorem~1.1]{Salazar2026}
+established
 \begin{equation}\label{eq:salazar-bounds}
   k (\log k)^2 \;\ll\; J(k) \;\ll_\eps\; k^{4+\eps}
   \qquad (\forall\, \eps > 0).
 \end{equation}
 Here and throughout, $\lpf(n)$ and $\gpf(n)$ denote the least and greatest
 prime factors of an integer $n > 1$ (with $\lpf(1) = \infty$, $\gpf(1) = 1$),
-and $\fS(a)$ denotes the standard singular series
+and $\fS(a_0)$ denotes the standard singular series
 \begin{equation}\label{eq:singular-series}
-  \fS(a) \;:=\; C_2 \prod_{\substack{p \mid a \\ p > 2}} \frac{p-1}{p-2},
+  \fS(a_0) \;:=\; C_2 \prod_{\substack{p \mid a_0 \\ p > 2}} \frac{p-1}{p-2},
   \qquad
   C_2 \;:=\; \prod_{p > 2} \frac{p(p-2)}{(p-1)^2} \;=\; 0.6601618\dots,
 \end{equation}
-for any nonzero even integer $a$. We also write
+for any nonzero even integer $a_0$. We also write
 \begin{equation}\label{eq:Pi-def}
-  \Pi_a(x) \;:=\; \frac{2\,\fS(a)\,x}{(\log x)^2}.
+  \Pi_{a_0}(x) \;:=\; \frac{2\,\fS(a_0)\,x}{(\log x)^2}.
 \end{equation}
 
 In parallel with~\eqref{eq:gP-def}--\eqref{eq:J-def}, for any fixed positive
@@ -166,227 +181,333 @@ By the two-dimensional Selberg upper sieve, at most $C_h N/(\log N)^2 \le k/2$
 shifted prime pairs $(p, p+2h)$ ($p \le N$) survive for $c_h := 1/(3C_h)$;
 adjoining the prime $p$ of each surviving pair to $P_0$ yields
 $g_P^{(2h)}(N) = 0$ with $k_h(P) \le k$. On the other hand, the
-Bombieri--Vinogradov argument gives $J^{(2h)}(k) \ll_{h,\eps} k^{4+\eps}$.
+Bombieri--Vinogradov argument on primes gives $J^{(2h)}(k) \ll_{h,\eps} k^{4+\eps}$.
 
-A key observation of the present work is that within the linear-sieve,
-Buchstab, and single-switching framework used here, Salazar's exponent $4+\eps$
-cannot be improved by the Bombieri--Vinogradov theorem alone: at constant level
-$\vartheta = 1/2$, the unswitched upper-sieve integrand $2/(u(1/2 - u))$ remains
-strictly smaller than the switched integrand $4\,\omega(1/u - 1)/u^2$ on the
-entire range $u \le 1/4$ (see Section~\ref{sec:barriers}; alternative routes
-such as Type~II prime-producing sieves~\cite{FordMaynard2024} lie outside this
-linear-sieve class). Breaking the barrier $k^{4+\eps}$ for $J(k)$ within this
-method therefore genuinely requires equidistribution of primes in arithmetic
-progressions beyond $\vartheta = 1/2$ uniformly in the growing residue $a = N$.
+\subsection{Main Jacobsthal bounds via the full rough set \texorpdfstring{$\cM^*(\varpi)$}{M*(varpi)}}
+The Jacobsthal problems~\eqref{eq:gP-def} and~\eqref{eq:gPh-def} require only
+a pair $(n, N - n)$ (or $(n, n + 2h)$) free of small prime factors; they never
+require $n$ itself to be prime. Our sharpest bounds arise from sifting the
+\emph{full rough set}
+\begin{align*}
+  \cM^*(\varpi) &\;:=\; \bigl\{\, 2 \le n \le N \;:\; \lpf(n) \ge N^\varpi \,\bigr\}\\
+  &\;=\; \bigl\{\, p \in [N^\varpi, N] \,\bigr\}
+         \;\sqcup\; \bigsqcup_{N^\varpi \le p_1 \le N^{1/2}}
+         \bigl\{\, p_1 m \le N \;:\; \lpf(m) \ge p_1 \,\bigr\}
+\end{align*}
+(with $n < N$ in the Goldbach case). By uniqueness of the least prime factor
+$p_1 = \lpf(n)$, this partition is exact and disjoint; every composite slice
+$\cM_\sigma$ ($p_1 \sim N^\sigma$, $\sigma \in [\varpi, 1/2]$) is a Type~II
+convolution $\alpha * \beta$; the total sifted mass is
+$\#\cM^*(\varpi) \sim (\omega(1/\varpi)/\varpi)\,N/\log N$ (nearly double the
+prime count, with zero extra logarithmic loss); and in a Buchstab expansion
+from $N^{u_{\mathrm{sw}}}$ to $N^\varpi$, a \emph{single} Chen--Iwaniec
+switching upper bound $S(\cB, z_*)$ ($z_* < N^{u_{\mathrm{sw}}} < N^\varpi$)
+simultaneously controls primes, semiprimes, and three-prime products.
 
-Using the Goldbach-uniform well-factorable equidistribution results of
-Lichtman~\cite{Lichtman2023} and the refined fixed-residue equidistribution
-results of Pascadi~\cite{Pascadi2025} (building on Maynard~\cite{MaynardII}),
-we establish the following three unconditional theorems.
+Even with the Bombieri--Vinogradov theorem alone ($\bvartheta = 1/2$, no
+Kloosterman-sum inputs), this already breaks Salazar's $4 + \eps$ barrier down
+to $3.55$. Combining our three-step prime lower bound with the double
+well-factorable $Q_3 = 1$ dispersion levels of Lichtman~\cite{Lichtman2023} and
+Pascadi~\cite{Pascadi2025} across all composite slices $\cM_\sigma$ pushes
+Goldbach down to $k^{3.07}$ and breaks exponent $3$ unconditionally for every
+fixed even shift $2h \ge 2$.
 
-\begin{theorem}[Goldbach Jacobsthal exponent]\label{thm:goldbach}
-Let $\varpi_{\mathrm{GB}} := 0.2810$. For every sufficiently large even integer
-$N$,
+\begin{theorem}[Main Jacobsthal exponents via the full rough set $\cM^*(\varpi)$]\label{thm:rough-union}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \textup{(Pure Bombieri--Vinogradov bound).} Set
+$\varpi_{\mathrm{BV}} := 0.2820$. Using only the Bombieri--Vinogradov theorem
+for primes and Type~II convolutions ($\bvartheta = 1/2$), every sufficiently
+large even $N$ satisfies
+\begin{equation}\label{eq:thm-bv-rough}
+  \#\bigl\{\, 1 \le n < N \;:\; \lpf(n(N-n)) > N^{\varpi_{\mathrm{BV}}} \,\bigr\}
+  \;\ge\; 0.04\,\Pi_N(N),
+\end{equation}
+and for every fixed $h \in \N$ and sufficiently large $N$,
+$\#\{1 \le n \le N : \lpf(n(n+2h)) > N^{\varpi_{\mathrm{BV}}}\} \ge 0.04\,\Pi_{2h}(N)$.
+Consequently, $J(k) \ll k^{3.55}$ and $J^{(2h)}(k) \ll_h k^{3.55}$ unconditionally
+from Bombieri--Vinogradov alone.
+\item[(b)] \textup{(Goldbach).} Set $\varpi_{\mathrm{GB}}^* := 0.3260$. For
+every sufficiently large even integer $N$,
+\begin{equation}\label{eq:thm-union-gb}
+  \#\bigl\{\, 1 \le n < N \;:\; \lpf(n(N-n)) > N^{\varpi_{\mathrm{GB}}^*} \,\bigr\}
+  \;\ge\; 0.03\,\Pi_N(N).
+\end{equation}
+Consequently, Salazar's Goldbach Jacobsthal function satisfies unconditionally
+\begin{equation}\label{eq:thm-union-gb-J}
+  J(k) \;\ll\; k^{3.07}
+\end{equation}
+(since $1/0.3260 = 3.06748\dots < 3.07$), with no $\eps$-loss.
+\item[(c)] \textup{(Fixed shift, breaking exponent $3$).} Fix $h \in \N$ and
+set $\varpi_{\mathrm{tw}}^* := 0.3370 > 1/3$. For every sufficiently large $N$,
+\begin{equation}\label{eq:thm-union-tw}
+  \#\bigl\{\, 1 \le n \le N \;:\; \lpf(n(n+2h)) > N^{\varpi_{\mathrm{tw}}^*} \,\bigr\}
+  \;\ge\; 0.03\,\Pi_{2h}(N).
+\end{equation}
+In particular, since $3\varpi_{\mathrm{tw}}^* = 1.011 > 1$, every surviving
+integer $n$ satisfies $n \in P_2$ and $n + 2h \in P_2$ simultaneously (at most
+two prime factors each, all exceeding $N^{0.3370}$). Consequently,
+\begin{equation}\label{eq:thm-union-tw-J}
+  J^{(2h)}(k) \;\ll_h\; k^{2.97}
+\end{equation}
+(since $1/0.3370 = 2.96735\dots < 2.97$), breaking exponent $3$ unconditionally
+with no $\eps$-loss.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Computer-free \texorpdfstring{$Q_3 = 1$}{Q\_3 = 1} semiprime bounds}
+If one restricts to a \emph{single} semiprime slice $m = p_1 p_2$ with a
+prescribed prime-factor exponent $p_1 \sim (N/4)^\sigma$,
+$p_2 \sim (N/4)^{1-\sigma}$, tuning $\sigma$ to the exact point where the third
+dispersion modulus factor collapses to $Q_3 = 1$ unlocks the full peak levels
+$153/256$ (Goldbach) and $5/8$ (fixed shift) for ordinary double well-factorable
+Iwaniec weights $\widetilde{\lambda}_d^-$ with no Buchstab iteration, no
+switching, and no floating-point verification.
+
+\begin{theorem}[Purely analytic bounds via $Q_3 = 1$ semiprimes]\label{thm:semiprime}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \textup{(Goldbach).} Set $\sigma_{\mathrm{GB}} := 103/256 = 0.40234375$
+and fix any $\varpi < 153/512$. For every sufficiently large even integer $N$,
+the semiprimes $m = p_1 p_2 < N$ with $p_1 \sim (N/4)^{\sigma_{\mathrm{GB}}}$
+and $p_2 \sim (N/4)^{1 - \sigma_{\mathrm{GB}}}$ satisfy
+\begin{equation}\label{eq:thm-sp-gb-rough}
+  \#\bigl\{\, m = p_1 p_2 < N \;:\;
+  \lpf(m(N - m)) > N^\varpi \,\bigr\}
+  \;\gg_\varpi\; \frac{\fS(N)\,N}{(\log N)^3}.
+\end{equation}
+Consequently, $J(k) \ll_\varpi (k \log k)^{1/\varpi}$, and taking
+$\varpi = 0.2986$ gives $J(k) \ll k^{3.35}$ purely analytically.
+\item[(b)] \textup{(Fixed shift).} Let $h \in \N$ be fixed, set
+$\sigma_{\mathrm{tw}} := 3/8 = 0.375$, and fix any $\varpi < 5/16 = 0.3125$.
+For every sufficiently large $N$, the semiprimes $m = p_1 p_2 \le N$ with
+$p_1 \sim (N/4)^{3/8}$ and $p_2 \sim (N/4)^{5/8}$ satisfy
+\begin{equation}\label{eq:thm-sp-tw-rough}
+  \#\bigl\{\, m = p_1 p_2 \le N \;:\;
+  \lpf(m(m + 2h)) > N^\varpi \,\bigr\}
+  \;\gg_{h,\varpi}\; \frac{N}{(\log N)^3}.
+\end{equation}
+Consequently, $J^{(2h)}(k) \ll_{h,\varpi} (k \log k)^{1/\varpi}$, and taking
+$\varpi = 0.31245$ gives $J^{(2h)}(k) \ll_h k^{3.201}$ purely analytically.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Rough shifted primes and factorability-free 3D prime volumes}
+If one instead insists on \emph{prime} representations $p + (N - p)$ or
+$(p, p + 2h)$, we establish the following companion theorem via a three-step
+Buchstab decomposition strictly inside $\cD^-(D)$ and Chen--Iwaniec switching
+(the prime lower-bound engine also feeds directly into
+Theorem~\ref{thm:rough-union}(b)--(c)). Note that for primes alone within this
+linear-sieve, Buchstab, and single-switching framework, Salazar's exponent
+$4 + \eps$ cannot be improved by the Bombieri--Vinogradov theorem alone
+(Section~\ref{sec:barriers}; alternative routes such as Type~II prime-producing
+sieves~\cite{FordMaynard2024} lie outside this class), in sharp contrast to
+Theorem~\ref{thm:rough-union}(a).
+
+\begin{theorem}[Rough shifted primes]\label{thm:primes}
+\leavevmode
+\begin{enumerate}
+\item[(a)] \textup{(Goldbach primes).} Let $\varpi_{\mathrm{GB}} := 0.2810$.
+For every sufficiently large even integer $N$,
 \begin{equation}\label{eq:thm-gb-rough}
   \#\bigl\{\, N^{\varpi_{\mathrm{GB}}} < p < N \;:\;
   \lpf(N-p) > N^{\varpi_{\mathrm{GB}}} \,\bigr\}
-  \;\ge\; 0.004\,\Pi_N(N).
+  \;\ge\; 0.004\,\Pi_N(N),
 \end{equation}
-Consequently, Salazar's Goldbach Jacobsthal function satisfies unconditionally
-\begin{equation}\label{eq:thm-gb-J}
-  J(k) \;\ll\; k^{3.56}
-\end{equation}
-(since $1/\varpi_{\mathrm{GB}} = 3.55871\dots < 3.56$), with no $\eps$-loss.
-\end{theorem}
-
-\begin{theorem}[Fixed-shift Jacobsthal exponent]\label{thm:twin}
-Let $h \in \N$ be fixed and set $\varpi_{\mathrm{tw}} := 0.3031$.
-For every sufficiently large $N$,
+yielding $J(k) \ll k^{3.56}$ from shifted-prime pairs alone.
+\item[(b)] \textup{(Fixed-shift primes).} Let $h \in \N$ be fixed and set
+$\varpi_{\mathrm{tw}} := 0.3031$. For every sufficiently large $N$,
 \begin{equation}\label{eq:thm-tw-rough}
   \#\bigl\{\, N^{\varpi_{\mathrm{tw}}} < p \le N \;:\;
   \lpf(p+2h) > N^{\varpi_{\mathrm{tw}}} \,\bigr\}
-  \;\ge\; 0.003\,\Pi_{2h}(N).
+  \;\ge\; 0.003\,\Pi_{2h}(N),
 \end{equation}
-Consequently, the fixed-shift Jacobsthal function satisfies unconditionally
-\begin{equation}\label{eq:thm-tw-J}
-  J^{(2h)}(k) \;\ll_h\; k^{3.30}
-\end{equation}
-(since $1/\varpi_{\mathrm{tw}} = 3.29924\dots < 3.30$), with no $\eps$-loss.
+yielding $J^{(2h)}(k) \ll_h k^{3.30}$ from shifted-prime pairs alone.
+\end{enumerate}
 \end{theorem}
 
 \begin{remark}[Rough shifted primes versus rough Chen pairs]\label{rem:chen}
 Every prime $p \le N$ counted in~\eqref{eq:thm-tw-rough} has
-$p + 2h \in P_3$ (at most three prime factors, since $4\varpi_{\mathrm{tw}} > 1$)
-with least prime factor exceeding $N^{0.3031}$. Using the same family of
-analytic and sieve tools (Pascadi's distribution estimates together with
-Buchstab replacements), Ratliff's recent preprint~\cite{Ratliff2026} establishes
-the stronger structural condition $p - 2 \in P_2$ with
+$p + 2h \in P_3$ with $\lpf(p+2h) > N^{0.3031}$. Using the same family of
+analytic and sieve tools, Ratliff's recent preprint~\cite{Ratliff2026}
+establishes the stronger structural condition $p - 2 \in P_2$ with
 $\lpf(p-2) > (p-2)^{0.300816}$, which requires an additional upper sieve to
-remove three-prime products $p_1 p_2 p_3$. What distinguishes
-Theorem~\ref{thm:twin} is specializing directly to the Jacobsthal roughness
-objective~\eqref{eq:Jh-def}: rough three-prime products survive unaffected, so
-we omit the $P_3$ subtraction, simplify the Buchstab analysis to three steps
-strictly inside $\cD^-(D)$, and push the roughness exponent past $0.3031$
-(crossing $1/\varpi < 3.30$) for arbitrary fixed even shifts $2h$.
+remove three-prime products $p_1 p_2 p_3$. Specializing directly to the
+roughness objective lets $P_3$ survive unaffected, simplifies the prime
+Buchstab analysis to three steps strictly inside $\cD^-(D)$ reaching $0.3031$,
+and in Theorem~\ref{thm:rough-union}(c) allows us to include composite rough
+integers $n \in P_2$ to cross $\varpi > 1/3$ simultaneously on both sides.
 \end{remark}
 
-Both Theorems~\ref{thm:goldbach} and~\ref{thm:twin} rely crucially on
-Iwaniec's well-factorable linear-sieve weights $\widetilde{\lambda}_d^\pm$. It
-is natural to ask whether one can still beat Salazar's exponent $4+\eps$
-without any well-factorability hypothesis on the sieve weights, using only
-mean-value theorems with absolute values over moduli $d \le D$. For one-dimensional
-primes, Maynard's absolute-value level $10/19 \approx 0.5263$~\cite{MaynardI}
-only covers moduli with a convenient factor; however, passing from primes $p$ to
-a three-dimensional prime product $m = p_1 p_2 p_3$ allows us to invoke
-Pascadi's absolute-value triple-convolution estimate~\cite[Proposition~6.3]{Pascadi2025}
-at level $171/317 \approx 0.53943$.
+Passing to a three-dimensional prime product $m = p_1 p_2 p_3$ allows us to
+drop well-factorable sieve weights altogether, invoking Pascadi's
+absolute-value triple-convolution estimate~\cite[Proposition~6.3]{Pascadi2025}
+at level $171/317 \approx 0.53943$ (strictly surpassing Maynard's
+one-dimensional prime absolute-value exponent $10/19 \approx 0.5263$~\cite{MaynardI}
+on moduli with a convenient factor).
 
 \begin{theorem}[Factorability-free 3D prime-volume bound]\label{thm:3d}
-Let $h \in \N$ be fixed, and set
-$a = 0.46058$, $b = c = 0.26971$, and $\varpi_{\mathrm{3D}} = 0.26969$. For
-every sufficiently large $N$, the set of integers $m = p_1 p_2 p_3 \le N$ with
-primes $p_1 \sim (N/8)^a$, $p_2 \sim (N/8)^b$, $p_3 \sim (N/8)^c$ satisfies
+Let $h \in \N$ be fixed, and set $u_1 = 0.46058$, $u_2 = u_3 = 0.26971$, and
+$\varpi_{\mathrm{3D}} = 0.26969$. For every sufficiently large $N$, the set of
+integers $m = p_1 p_2 p_3 \le N$ with primes $p_j \sim (N/8)^{u_j}$
+($j = 1, 2, 3$) satisfies
 \begin{equation}\label{eq:thm-3d-rough}
   \#\bigl\{\, m = p_1 p_2 p_3 \le N \;:\;
   \lpf(m(m+2h)) > N^{\varpi_{\mathrm{3D}}} \,\bigr\}
   \;\gg_h\; \frac{N}{(\log N)^4},
 \end{equation}
 proved using only absolute-value equidistribution (no well-factorable sieve
-weights). Consequently,
-\begin{equation}\label{eq:thm-3d-J}
-  J^{(2h)}(k) \;\ll_h\; k^{3.708}.
-\end{equation}
+weights). Consequently, $J^{(2h)}(k) \ll_h k^{3.708}$.
 \end{theorem}
 
+\subsection{Half-dimensional collapse}
+Finally, to illustrate how sharply the Jacobsthal exponent drops when the
+sieve dimension falls below $1$, we record the following bound proved in
+Section~\ref{sec:barriers} using only the Bombieri--Vinogradov theorem.
+
+\begin{proposition}[Half-dimensional collapse]\label{prop:half-dim}
+Define $J_{3\bmod 4}^{(2)}(k)$ as in~\eqref{eq:Jh-def} for $2h = 2$, with $P$
+restricted to products of at most $k$ primes $q \equiv 3 \pmod 4$. Then
+unconditionally
+\[
+  J_{3\bmod 4}^{(2)}(k) \;\ll\; k\,(\log k)^{3/2}.
+\]
+\end{proposition}
+
 Table~\ref{tab:comparison} summarizes the hierarchy of exponents across
-equidistribution inputs and sieve methods.
+representations, sieve dimensions, and equidistribution inputs.
 
 \begin{table}[ht]
 \centering
-\footnotesize
-\setlength{\tabcolsep}{4.5pt}
-\caption{Comparison of unconditional and conditional exponents for $J(k)$ and
-$J^{(2h)}(k)$ (all certified values reproduced by
-\texttt{certify\_all\_exponents.py}).}\label{tab:comparison}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Hierarchy of unconditional and conditional exponents for $J(k)$ and
+$J^{(2h)}(k)$.}\label{tab:comparison}
 \begin{tabular}{@{}llll@{}}
 \toprule
-Method / Equidistribution input & Setting & Cert.\ $\varpi$ & Upper bound \\
+Method / Equidistribution input & Setting & Threshold $\varpi$ & Upper bound \\
 \midrule
-DHR 2D lower sieve~\cite{DiamondHalberstam2008} & Arbitrary-shift $j_2(P_r)$ & --- & $\beta_2 = 4.2665$ \\
-Bombieri--Vinogradov ($\vartheta = 1/2$)~\cite{Salazar2026} & Goldbach $J(k)$ & $< 1/4$ & $\ll_\eps k^{4+\eps}$ \\
-BV ($\vartheta = 1/2$) + BV switch ($C_{\mathrm{sw}}=4$) & Goldbach $J(k)$ & $< 1/4$ & $\ll_\eps k^{4+\eps}$ (no gain) \\
-Pascadi Prop.~6.3 (abs.\ val., 3D primes) & Fixed-shift $J^{(2h)}(k)$ & $0.26969$ & $\ll_h k^{3.708}$ (Thm.~\ref{thm:3d}) \\
-Lichtman~\cite{Lichtman2023} + 3-step Buchstab + switch & Goldbach $J(k)$ & $0.2810$ & $\ll k^{3.56}$ (Thm.~\ref{thm:goldbach}) \\
-BFI~\cite{BFI1986} ($\vartheta = 4/7$) + BFI switch & Fixed-shift $J^{(2h)}(k)$ & $0.2856$ & $\ll_h k^{3.501}$ \\
-Pascadi~\cite{Pascadi2025} + 3-step Buchstab + switch & Fixed-shift $J^{(2h)}(k)$ & $0.3031$ & $\ll_h k^{3.30}$ (Thm.~\ref{thm:twin}) \\
-Elliott--Halberstam ($\vartheta = 1$, parity wall) & Both (conditional) & $< 1/2$ & $\ll_\eps k^{2+\eps}$ \\
+DHR 2D lower sieve ($\beta_2 = 4.2665$)~\cite{DiamondHalberstam2008} & Arbitrary 2-residue covers & --- & (2D sifting limit) \\
+Bombieri--Vinogradov ($\bvartheta = 1/2$)~\cite{Salazar2026} & Goldbach $J(k)$ (primes $p$) & $< 1/4$ & $\ll_\eps k^{4+\eps}$ \\
+BV ($\bvartheta = 1/2$) + BV switch ($C_{\mathrm{sw}}=4$) & Goldbach $J(k)$ (primes $p$) & $< 1/4$ & $\ll_\eps k^{4+\eps}$ (no gain) \\
+Pascadi Prop.~6.3 (abs.\ val., 3D $p_1 p_2 p_3$) & Fixed-shift $J^{(2h)}(k)$ & $0.26969$ & $\ll_h k^{3.708}$ (Thm.~\ref{thm:3d}) \\
+Lichtman~\cite{Lichtman2023} + 3-step Buchstab (primes $p$) & Goldbach $J(k)$ & $0.2810$ & $\ll k^{3.56}$ (Thm.~\ref{thm:primes}(a)) \\
+\textbf{Pure BV ($\bvartheta = 1/2$) on rough set $\cM^*(\varpi)$} & \textbf{Both $J(k), J^{(2h)}(k)$} & $\mathbf{0.2820}$ & $\mathbf{\ll k^{3.55}}$ \textbf{(Thm.~\ref{thm:rough-union}(a))} \\
+BFI~\cite{BFI1986} ($\bvartheta = 4/7$) + BFI switch (primes) & Fixed-shift $J^{(2h)}(k)$ & $0.2856$ & $\ll_h k^{3.501}$ \\
+Lichtman Prop.~5.2 ($Q_3 = 1$, semiprimes $p_1 p_2$) & Goldbach $J(k)$ & $< 153/512$ & $\ll k^{3.35}$ (Thm.~\ref{thm:semiprime}(a)) \\
+Pascadi~\cite{Pascadi2025} + 3-step Buchstab (primes $p$) & Fixed-shift $J^{(2h)}(k)$ & $0.3031$ & $\ll_h k^{3.30}$ (Thm.~\ref{thm:primes}(b)) \\
+Pascadi Prop.~4.4 ($Q_3 = 1$, semiprimes $p_1 p_2$) & Fixed-shift $J^{(2h)}(k)$ & $< 5/16$ & $\ll_h k^{3.201}$ (Thm.~\ref{thm:semiprime}(b)) \\
+\textbf{Lichtman + $Q_3 = 1$ on rough set $\cM^*(\varpi)$} & \textbf{Goldbach $J(k)$} & $\mathbf{0.3260}$ & $\mathbf{\ll k^{3.07}}$ \textbf{(Thm.~\ref{thm:rough-union}(b))} \\
+\textbf{Pascadi + $Q_3 = 1$ on rough set $\cM^*(\varpi)$} & \textbf{Fixed-shift $J^{(2h)}(k)$} & $\mathbf{0.3370 > 1/3}$ & $\mathbf{\ll_h k^{2.97}}$ \textbf{(Thm.~\ref{thm:rough-union}(c))} \\
+Elliott--Halberstam ($\bvartheta = 1$, parity wall) & Both (conditional) & $< 1/2$ & $\ll_\eps k^{2+\eps}$ \\
+Iwaniec $\kappa = 1/2$ + BV ($p+2 = x^2+y^2$) & $q \equiv 3 \pmod 4$ only & $1/2$ & $\ll k(\log k)^{3/2}$ (Prop.~\ref{prop:half-dim}) \\
 Lower bound~\cite{Salazar2026} & Both & --- & $\gg k(\log k)^2$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \subsection*{Notation and reproducibility}
-We write $n \sim X$ for $X < n \le 2X$, $\tau(n)$ for the divisor function,
-$\varphi(n)$ for Euler's totient, and $P(z) := \prod_{p < z} p$. For a finite
-set $\cA$ of integers and $d \ge 1$, $\cA_d := \{n \in \cA : d \mid n\}$ and
-$S(\cA, z) := \#\{n \in \cA : \gcd(n, P(z)) = 1\}$. Every numerical constant in Theorems~\ref{thm:goldbach}--\ref{thm:3d} is
-verified by continuum box bounds (evaluated in IEEE-754 \texttt{float64} with
-explicit relative safety factors $(1 \pm 10^{-11})$) and exact rational
-arithmetic in the standalone Python script
-\texttt{scripts/certify\_all\_exponents.py}, which runs in about two minutes
-on standard hardware.
+Throughout, $a_0$ denotes an arithmetic-progression residue ($a_0 = N$ for
+Goldbach, $a_0 = -2h$ for fixed shift), $\sigma \in (0, 1/2)$ denotes a Type~II
+factor exponent ($N_1 = x^\sigma$, $M_1 = x^{1-\sigma}$), and $\varpi$ denotes
+a roughness exponent. We write $n \sim X$ for $X < n \le 2X$, $\tau(n)$ for the
+divisor function, $\varphi(n)$ for Euler's totient, $P(z) := \prod_{p < z} p$,
+and $\Phi(x, z) := \#\{1 \le n \le x : \lpf(n) \ge z\}$. For a finite set $\cA$
+of integers and $d \ge 1$, $\cA_d := \{n \in \cA : d \mid n\}$ and
+$S(\cA, z) := \#\{n \in \cA : \gcd(n, P(z)) = 1\}$. Theorems~\ref{thm:semiprime}
+and~\ref{thm:3d} require no floating-point certification (their exact rational
+inequalities are cross-checked in \texttt{scripts/verify\_semiprime\_q3\_eq\_1.py}
+and \texttt{scripts/certify\_all\_exponents.py}). The continuum box-bound
+certifications of Theorems~\ref{thm:rough-union} and~\ref{thm:primes} are
+performed in IEEE-754 \texttt{float64} with explicit relative safety factors
+$(1 \pm 10^{-11})$ in \texttt{scripts/certify\_rough\_union.py} and
+\texttt{scripts/certify\_all\_exponents.py} (each running in roughly two
+minutes).
 
 % ============================================================================
-\section{Reduction from Rough Representations to Jacobsthal Bounds}\label{sec:reduction}
+\section{Unified Reduction from Rough Pairs to Jacobsthal Bounds}\label{sec:reduction}
 % ============================================================================
 
-We formulate the Salazar prime-removal reduction~\cite{Salazar2026} in a
-unified lemma covering Theorems~\ref{thm:goldbach}, \ref{thm:twin},
-and~\ref{thm:3d}, paying explicit attention to uniformity in $N$ and to
-colliding prime factors $q \mid \gcd(P, N/2)$ or $q \mid \gcd(P, h)$.
+We formulate Salazar's prime-removal reduction~\cite{Salazar2026} in a unified
+form covering the rough set $\cM^*(\varpi)$, primes, semiprimes, and
+three-prime products, paying explicit attention to uniformity in $N$ and to
+colliding prime factors.
 
 \begin{proposition}[Unified rough-pair reduction]\label{prop:reduction}
-Let $\varpi \in (0, 1/2)$ be fixed.
+Let $\varpi \in (0, 1/2)$ and $\ell \ge 0$ be fixed.
 \begin{enumerate}
-\item[(a)] \textup{(Goldbach)} Suppose that there exist constants $c_0 > 0$ and
-$N_0 \ge 26$ such that for every even integer $N \ge N_0$,
-\begin{equation}\label{eq:red-gb-hyp}
-  \#\cT_\varpi(N) \;\ge\; c_0\,\Pi_N(N),
-  \qquad
-  \cT_\varpi(N) \;:=\; \bigl\{\, N^\varpi < p < N \;:\;
-  \lpf(N-p) > N^\varpi \,\bigr\}.
-\end{equation}
-Then $J(k) \ll_\varpi k^{1/\varpi}$.
-\item[(b)] \textup{(Fixed shift)} Fix $h \in \N$ and $\ell \ge 0$.
-Suppose that there exist constants $c_1 = c_1(h,\varpi) > 0$ and $N_1 \ge 26$
-such that for every $N \ge N_1$,
-\begin{equation}\label{eq:red-tw-hyp}
-  \#\cT_\varpi^{(2h)}(N) \;\ge\; c_1\,\frac{N}{(\log N)^{2+\ell}},
-\end{equation}
-where $\cT_\varpi^{(2h)}(N)$ is a subset of
-$\{1 \le n \le N : \lpf(n(n+2h)) > N^\varpi\}$. Then
-\begin{equation}\label{eq:red-tw-conc}
-  J^{(2h)}(k) \;\ll_{h,\varpi,\ell}\; k^{1/\varpi}\, (\log(k+2))^{\ell/\varpi}.
-\end{equation}
-In particular, when $\ell = 0$ one obtains $J^{(2h)}(k) \ll_{h,\varpi} k^{1/\varpi}$
-with no logarithmic or $\eps$-loss.
+\item[(a)] \textup{(Goldbach).} Let $\cT(N) \subseteq \{1 \le n < N : \lpf(n(N-n)) > N^\varpi\}$
+be a family of rough integers such that for all sufficiently large even $N$:
+\begin{enumerate}
+\item[(i)] $\#\cT(N) \ge c_0\,\fS(N)\, N / (\log N)^{2+\ell}$ for a constant
+$c_0 = c_0(\varpi, \ell) > 0$; and
+\item[(ii)] for every prime $q \mid N$ with $q > N^\varpi$, one has
+$\#\{n \in \cT(N) : q \mid n\} \ll_\varpi N^{1 - \delta_0}$ for some fixed
+$\delta_0 > 0$.
+\end{enumerate}
+Then $J(k) \ll_{\varpi,\ell} k^{1/\varpi}\,(\log(k+2))^{\ell/\varpi}$. In
+particular, if $\ell = 0$ then $J(k) \ll_\varpi k^{1/\varpi}$.
+\item[(b)] \textup{(Fixed shift).} Fix $h \in \N$. Suppose that for every
+sufficiently large $N$ there is a subset
+$\cT^{(2h)}(N) \subseteq \{1 \le n \le N : \lpf(n(n+2h)) > N^\varpi\}$ with
+$\#\cT^{(2h)}(N) \ge c_1\,N/(\log N)^{2+\ell}$ ($c_1 = c_1(h,\varpi,\ell) > 0$).
+Then $J^{(2h)}(k) \ll_{h,\varpi,\ell} k^{1/\varpi}\,(\log(k+2))^{\ell/\varpi}$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
 We first prove~(a). Let $N \ge \max(N_0, 6^{1/\varpi} + 1)$ be even and let $P$
-be squarefree with $\gcd(P,6) = 1$ and $k(N,P) \le k$. Every $p \in \cT_\varpi(N)$
-satisfies $p > N^\varpi > 3$ and $\lpf(N-p) > N^\varpi > 3$, so
-$\gcd(p(N-p), 6) = 1$, and no prime $q \le N^\varpi$ divides $p(N-p)$. Moreover, if $p \in \cT_\varpi(N)$ satisfies $\gcd(p(N-p), 6P) = 1$, then
-setting $h := \min(p, N-p) \in [1, N/2]$ produces an integer counted by
-$g_P(N)$, and the fiber $\{p \in \cT_\varpi(N) : \min(p, N-p) = h\} \subseteq \{h, N-h\}$
+be squarefree with $\gcd(P,6) = 1$ and $k(N,P) \le k$. Every $n \in \cT(N)$
+satisfies $\lpf(n(N-n)) > N^\varpi > 3$, so $\gcd(n(N-n), 6) = 1$ and no prime
+$q \le N^\varpi$ divides $n(N-n)$. If $n \in \cT(N)$ satisfies
+$\gcd(n(N-n), 6P) = 1$, then $h := \min(n, N-n) \in [1, N/2]$ is counted by
+$g_P(N)$, and the fiber $\{n \in \cT(N) : \min(n, N-n) = h\} \subseteq \{h, N-h\}$
 has cardinality at most $2$ (and at most $1$ if $h = N/2$). Hence
 \begin{equation}\label{eq:gb-sym}
-  2\,g_P(N) \;\ge\; \#\cT_\varpi(N) \;-\; \sum_{\substack{q \mid P \\ q > N^\varpi}}
-  \#\bigl\{\, p \in \cT_\varpi(N) \;:\; q \mid p(N-p) \,\bigr\}.
+  2\,g_P(N) \;\ge\; \#\cT(N) \;-\; \sum_{\substack{q \mid P \\ q > N^\varpi}}
+  \#\bigl\{\, n \in \cT(N) \;:\; q \mid n(N-n) \,\bigr\}.
 \end{equation}
 
 We split the primes $q \mid P$ with $q > N^\varpi$ into two classes:
 \begin{itemize}
 \item \emph{Colliding primes $q \mid \gcd(P, N/2)$ with $q > N^\varpi$.} Since
-$q \mid N$, we have $q \mid p(N-p)$ if and only if $q \mid p$, i.e., $p = q$
-(at most one element of $\cT_\varpi(N)$ per prime $q$). As $N$ has at most
-$\lfloor 1/\varpi \rfloor$ prime factors exceeding $N^\varpi$, all colliding
-primes together eliminate at most $\lfloor 1/\varpi \rfloor$ elements.
+$q \mid N$, we have $q \mid n(N-n) \iff q \mid n$. Because $N$ has at most
+$\lfloor 1/\varpi \rfloor$ prime factors exceeding $N^\varpi$, assumption~(ii)
+implies that all colliding primes together remove at most
+$O_\varpi(N^{1-\delta_0}) = o(\fS(N)N/(\log N)^{2+\ell})$ elements of $\cT(N)$.
 \item \emph{Noncolliding primes $q \mid (P / \gcd(P, N/2))$ with $q > N^\varpi$.}
 There are at most $k$ such primes, and each satisfies $q \nmid N$. Fix such a
-prime $q$. The condition $q \mid p$ eliminates at most one element ($p = q$).
-For $q \mid (N-p)$, write $N - p = qm$ with $1 \le m < N/q$ and
-$\lpf(m) > N^\varpi$.
-If $q > N^{1-\varpi}$, then $m < N^\varpi$, forcing $m = 1$ and $p = N-q$
-(at most one element).
+prime $q$. By symmetry $n \leftrightarrow N-n$, it suffices to bound
+$\#\{n \in \cT(N) : q \mid (N-n)\}$ (the condition $q \mid n$ is bounded
+identically by writing $n = qm$). Write $N - n = qm$ with $1 \le m < N/q$ and
+$\lpf(m) > N^\varpi$, $\lpf(N - qm) > N^\varpi$.
+If $q > N^{1-\varpi}$, then $m < N^\varpi$, forcing $m = 1$ (at most one
+element).
 If $N^\varpi < q \le N^{1-\varpi}$, set $X_q := N/q \ge N^\varpi$ and
-$z_q := \min(N^\varpi, X_q^{1/4}) \ge N^{\varpi/4}$. Since $z_q \le N^\varpi$,
-every surviving $m$ satisfies $\gcd(m(N - qm), P(z_q)) = 1$.
+$z_q := \min(N^\varpi, X_q^{1/4}) \ge N^{\varpi/4}$. Then every surviving $m$
+satisfies $\gcd(m(N - qm), P(z_q)) = 1$.
 
 For each prime $r < z_q$, we have $r < z_q \le N^\varpi < q$, so $r \neq q$.
 Let $\rho(r)$ denote the number of solutions $m \pmod r$ to
 $m(N - qm) \equiv 0 \pmod r$. Then $\rho(r) = 1$ if $r \mid N$ (including
-$r = 2$, as $N$ is even), and $\rho(r) = 2$ if $r \nmid N$. Thus
-$\rho(r) \le 2$ for every odd prime $r$ and $\rho(2) = 1$, so the local
-product satisfies the two-dimensional sieve hypothesis
+$r = 2$, as $N$ is even), and $\rho(r) = 2$ if $r \nmid N$. Since $\rho(r) \le 2$
+for all odd $r$ and $\rho(2) = 1$, the two-dimensional upper sieve condition
 \[
   \prod_{w \le r < z} \left(1 - \frac{\rho(r)}{r}\right)^{-1}
   \;\le\; \prod_{w \le r < z} \left(1 - \frac{2}{r}\right)^{-1}
   \;\le\; \left(\frac{\log z}{\log w}\right)^2 \left(1 + \frac{K_0}{\log w}\right)
 \]
-for all $2 \le w < z$, with an absolute constant $K_0$ independent of $N$ and $q$.
-Applying the two-dimensional Selberg upper-bound sieve
-(see~\cite[Theorem~5.1]{HalberstamRichert1974} or~\cite[Theorem~7.14]{OperaDeCribro})
+holds for all $2 \le w < z$ with an absolute constant $K_0$ independent of $N$
+and $q$. Applying the two-dimensional Selberg upper-bound
+sieve~\cite[Theorem~5.1]{HalberstamRichert1974} (or~\cite[Theorem~7.14]{OperaDeCribro})
 at level $D_q := z_q^2 \le X_q^{1/2}$ gives
-\begin{align*}
+\[
   \#\bigl\{\, 1 \le m < X_q \;:\; \gcd(m(N-qm), P(z_q)) = 1 \,\bigr\}
-  &\;\ll\; X_q \prod_{r < z_q}\left(1 - \frac{\rho(r)}{r}\right)
-    \;+\; \sum_{d < D_q} \mu^2(d)\,3^{\omega(d)}\,\rho(d).
-\end{align*}
-The remainder sum is $\ll D_q (\log D_q)^5 \ll X_q^{1/2} (\log N)^5 \ll_\varpi
-X_q / (\log N)^2$ since $X_q \ge N^\varpi$. For the main term, dividing and
-multiplying by $\prod_{r < z_q}(1 - 1/r)^2 \asymp (\log z_q)^{-2}$ yields
+  \;\ll\; X_q \prod_{r < z_q}\left(1 - \frac{\rho(r)}{r}\right)
+  + \sum_{d < D_q} \mu^2(d)\,3^{\omega(d)}\,\rho(d).
+\]
+The remainder is $\ll D_q (\log D_q)^5 \ll X_q^{1/2} (\log N)^5 \ll_\varpi
+X_q / (\log N)^2$ since $X_q \ge N^\varpi$. For the main term,
 \[
   \prod_{r < z_q}\left(1 - \frac{\rho(r)}{r}\right)
   \;=\; 2 \prod_{r < z_q}\left(1 - \frac{1}{r}\right)^2
@@ -394,97 +515,238 @@ multiplying by $\prod_{r < z_q}(1 - 1/r)^2 \asymp (\log z_q)^{-2}$ yields
         \prod_{\substack{2 < r < z_q \\ r \mid N}} \frac{1 - 1/r}{1 - 2/r}
   \;\ll_\varpi\; \frac{\fS(N)}{(\log N)^2},
 \]
-uniformly in $N$ and $q$, because $\log z_q \ge (\varpi/4)\log N$ and every
-factor $(1-1/r)/(1-2/r)$ exceeds $1$. Hence each noncolliding prime
+uniformly in $N$ and $q$, since $\log z_q \ge (\varpi/4)\log N$ and every factor
+$(1-1/r)/(1-2/r)$ exceeds $1$. Hence each noncolliding prime
 $q \in (N^\varpi, N^{1-\varpi}]$ removes at most
-\[
-  C_\varpi\,\frac{\fS(N)\,N}{q\,(\log N)^2}
-  \;\le\; \tfrac{1}{2} C_\varpi\,\Pi_N(N)\,N^{-\varpi}
-\]
-elements of $\cT_\varpi(N)$, for a constant $C_\varpi$ independent of $N, q, P$.
+$C_\varpi\,\fS(N)\,N^{1-\varpi}/(\log N)^2$ elements of $\cT(N)$, for a
+constant $C_\varpi$ depending only on $\varpi$.
 \end{itemize}
 
 Substituting both bounds into~\eqref{eq:gb-sym} yields
 \[
-  2\,g_P(N) \;\ge\; \Bigl(c_0 - C'_\varpi\, k\, N^{-\varpi}\Bigr)\Pi_N(N)
-  - \lfloor 1/\varpi \rfloor - 2k
+  2\,g_P(N) \;\ge\; \frac{\fS(N)\,N}{(\log N)^{2+\ell}}
+  \Bigl(c_0 - C'_\varpi\, k\, N^{-\varpi}\,(\log N)^\ell - o(1)\Bigr) - 2k
 \]
-for a constant $C'_\varpi > 0$ depending only on $\varpi$. Since $\fS(N) \ge C_2 > 0$, for every
-even $N \ge \max\bigl(N_0,\allowbreak\, (2 C'_\varpi / c_0)^{1/\varpi}\, k^{1/\varpi}\bigr)$
-(with $N_0$ enlarged if needed so that $\frac{1}{2} c_0 \Pi_N(N) > \lfloor 1/\varpi \rfloor + 2k + 2$,
-noting $k \le c_0 N^\varpi / (2 C'_\varpi) = o(\Pi_N(N))$ as $\varpi < 1/2$) we
-conclude $g_P(N) \ge 1$. Therefore $J(k) \ll_\varpi k^{1/\varpi}$.
+for a constant $C'_\varpi > 0$ depending only on $\varpi$. Since
+$\fS(N) \ge C_2 > 0$, we obtain $g_P(N) \ge 1$ whenever
+$N^\varpi > (2 C'_\varpi / c_0)\,k (\log N)^\ell$ and $N$ is sufficiently large,
+which gives $J(k) \ll_{\varpi,\ell} k^{1/\varpi}(\log(k+2))^{\ell/\varpi}$.
 
-The proof of~(b) is identical, with $N$ replaced by $-2h$ inside the congruence
-$n(n+2h) \equiv 0 \pmod q$. For $N > \max(N_1, (2|h|+6)^{1/\varpi})$, any prime
-$q \mid \gcd(P,h)$ satisfies $q \le |h| < N^\varpi$ and therefore divides no
-$n(n+2h)$ with $n \in \cT_\varpi^{(2h)}(N)$. Each of the at most $k$ primes
-$q \mid (P/\gcd(P,h))$ with $q > N^\varpi$ satisfies $q \nmid 2h$; if $q \mid n$
-we write $n = qm$ ($1 \le m \le N/q$), while if $q \mid (n+2h)$ we write
-$n + 2h = qm$ ($1 \le m \le (N+2|h|)/q$). In either case, for
-$q \in (N^\varpi, N^{1-\varpi}]$, the two-dimensional Selberg upper sieve at
-$z_q = \min(N^\varpi, (N/q)^{1/4})$ bounds the number of removed elements by
-$\ll_{h,\varpi} (N/q)(\log N)^{-2} \le N^{1-\varpi}(\log N)^{-2}$, while
-$q > N^{1-\varpi}$ removes at most $O_h(1)$ elements. Comparing
-$k\,N^{1-\varpi}(\log N)^{-2}$ against $c_1 N (\log N)^{-2-\ell}$ gives
-$g_P^{(2h)}(N) \ge 1$ whenever $N^\varpi > C_{h,\varpi,\ell}\, k (\log N)^\ell$,
-which implies~\eqref{eq:red-tw-conc}.
+The proof of~(b) is identical (with $N$ replaced by $-2h$). For
+$N > (2h + 6)^{1/\varpi}$, any colliding prime $q \mid \gcd(P, h)$ satisfies
+$q \le h < N^\varpi$ and divides no $n(n+2h)$ with $n \in \cT^{(2h)}(N)$, while
+each of the at most $k$ noncolliding primes $q > N^\varpi$ removes at most
+$C_{h,\varpi} N^{1-\varpi}/(\log N)^2$ elements via the same two-dimensional
+Selberg upper sieve on $n = qm$ and $n + 2h = qm$.
 \end{proof}
 
 % ============================================================================
-\section{Three-Step Buchstab Decomposition in \texorpdfstring{$\cD^-(D)$}{D-(D)} and Switching}\label{sec:sieve}
+\section{Double Well-Factorable Levels at \texorpdfstring{$Q_3 = 1$}{Q\_3 = 1} and Proof of Theorem~\ref{thm:semiprime}}\label{sec:semiprime}
 % ============================================================================
 
-To establish~\eqref{eq:red-gb-hyp} and~\eqref{eq:red-tw-hyp} with $\ell = 0$,
-we work with the shifted-prime sequences
+For any Type~II convolution $\alpha * \beta$ supported on $n \sim N_1 = x^\sigma$,
+$m \sim M_1 = x^{1-\sigma}$ ($\sigma \in [0.30, 0.495]$), write
 \[
-  \cA^{\mathrm{GB}} \;:=\; \{\, N - p \;:\; p < N \,\}
-  \qquad (a = N \text{ even}),
-  \qquad
-  \cA^{(2h)} \;:=\; \{\, p + 2h \;:\; p \le N \,\}
-  \qquad (a = -2h \neq 0).
+  \Delta_{\alpha,\beta}(d; a_0) \;:=\; \sum_{n \sim N_1} \alpha_n \sum_{m \sim M_1} \beta_m
+  \left(\one_{nm \equiv a_0 \pmod d} - \frac{\one_{(nm, d) = 1}}{\varphi(d)}\right).
 \]
-In both cases, elements of $\cA$ satisfy $p \equiv a \pmod d \iff d \mid (a - p)$
-(respectively $d \mid (p + 2h)$), the main-term size is $X = \pi(N) \sim N/\log N$,
-and the local sifting density is $g(q) = (q-1)^{-1}$ for $q \nmid a$ and
-$g(q) = 0$ for $q \mid a$ (including $q = 2$, as $a$ is even). By Mertens'
-theorem,
-\begin{equation}\label{eq:mertens}
-  V_a(z) \;:=\; \prod_{\substack{q < z \\ q \nmid a}} \left(1 - \frac{1}{q-1}\right)
-  \;=\; \frac{2\,\fS(a)\,e^{-\gamma}}{\log z}\bigl(1 + o(1)\bigr)
-  \qquad (z = N^u,\; u \in (0,1)),
+Set $\theta := 7/32$ (Kim--Sarnak~\cite{KimSarnak2003}) and define the two-piece
+concave level functions on $\sigma \in [0.30, 0.495]$:
+\begin{equation}\label{eq:theta-q3-1}
+  \bvartheta_{\mathrm{GB}}^{(Q_3=1)}(\sigma)
+  \;:=\; \min\!\left(\frac{2 - \theta + 3\sigma}{5},\;\; 1 - \sigma\right),
+  \qquad
+  \bvartheta_{\mathrm{tw}}^{(Q_3=1)}(\sigma)
+  \;:=\; \min\!\left(\frac{2 + 3\sigma}{5},\;\; 1 - \sigma\right).
 \end{equation}
-so that $X\,V_a(N^u) = \Pi_a(N)\, e^{-\gamma} u^{-1}(1 + o(1))$ uniformly in
-even $a = N$ (since $\prod_{q \ge z,\, q \mid N}(1 - 1/(q-1))^{-1} = 1 + O(z^{-1}\log N) = 1 + o(1)$).
+Notice that $\bvartheta_{\mathrm{GB}}^{(Q_3=1)}(\sigma)$ peaks at
+$\sigma_{\mathrm{GB}} = 103/256$ with value $153/256 = (5-\theta)/8$, while
+$\bvartheta_{\mathrm{tw}}^{(Q_3=1)}(\sigma)$ peaks at
+$\sigma_{\mathrm{tw}} = 3/8$ with value $5/8$ (and satisfies
+$\bvartheta_{\mathrm{tw}}^{(Q_3=1)}(\sigma) \ge 3/5$ on $[1/3, 3/8]$).
 
-\subsection{Linear-sieve supports and variable-level equidistribution}
-Following Iwaniec~\cite{Iwaniec1980}, Lichtman~\cite[\S6.1]{Lichtman2023}, and
-Pascadi~\cite[Definition~5.1]{Pascadi2025}, for $D \ge 1$ define the linear-sieve
-support sets
+\begin{lemma}[Continuum double well-factorable equidistribution at $Q_3 = 1$]\label{lem:q3-eq-1}
+Let $\sigma \in [0.30, 0.495]$, $N_1 = x^\sigma$, $M_1 = x^{1-\sigma}$, and let
+$(\alpha_n)_{n \sim N_1}$, $(\beta_m)_{m \sim M_1}$ be $1$-bounded complex
+sequences such that $(\alpha_n)$ is supported on $\lpf(n) > z_0 := x^{1/(\log\log x)^3}$
+and satisfies the Siegel--Walfisz condition. Let $(\lambda_d)$ be any
+well-factorable sequence of level $D = Q_1 Q_2$ in the sense
+of~\cite[Definition~1.3]{Lichtman2023}.
+\begin{enumerate}
+\item[(a)] \textup{(Goldbach uniformity).} Take $Q_1 = x^{\sigma - 2\eps}$ and
+$Q_2 = x^{\min(1 - 2\sigma,\, (2 - \theta - 2\sigma)/5) - 16\eps}$, so
+$D = x^{\bvartheta_{\mathrm{GB}}^{(Q_3=1)}(\sigma) - 18\eps}$. Then for every
+$A > 0$ and small $\eps > 0$, uniformly over $0 < |a_0| < x^{1+\eps}$:
+\[
+  \sum_{\substack{d \le D \\ (d, a_0) = 1}} \lambda_d\,\Delta_{\alpha,\beta}(d; a_0)
+  \;\ll_{A,\eps}\; \frac{x}{(\log x)^A}.
+\]
+\item[(b)] \textup{(Fixed residue).} Take $Q_1 = x^{\sigma - 2\eps}$ and
+$Q_2 = x^{\min(1 - 2\sigma,\, (2 - 2\sigma)/5) - 15\eps}$, so
+$D = x^{\bvartheta_{\mathrm{tw}}^{(Q_3=1)}(\sigma) - 17\eps}$ (at $\sigma = 3/8$,
+$Q_1 = x^{3/8-\eps}$ already gives $D = x^{5/8 - 16\eps}$). Then for fixed
+$a_0 \in \Z\setminus\{0\}$, every $A > 0$, and small $\eps > 0$:
+\[
+  \sum_{\substack{d \le D \\ (d, a_0) = 1}} \lambda_d\,\Delta_{\alpha,\beta}(d; a_0)
+  \;\ll_{a_0, A, \eps}\; \frac{x}{(\log x)^A}.
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Because $(\lambda_d)$ is well-factorable of level $D = Q_1 Q_2$, we may write
+$\lambda_d = \sum_{q_1 q_2 = d} \gamma_{q_1} \eta_{q_2}$ for $1$-bounded
+sequences supported on $q_1 \le Q_1$, $q_2 \le Q_2$, and partition $q_1, q_2$
+into $O((\log x)^2)$ dyadic ranges $q_1 \sim Q_1' \le Q_1$,
+$q_2 \sim Q_2' \le Q_2$.
+
+For any dyadic box with $Q_1' Q_2' \le x^{1/2 - \eps}$, the desired bound
+follows directly (uniformly in $a_0$) from the Bombieri--Vinogradov theorem for
+Type~II convolutions~\cite[Theorem~17.4]{OperaDeCribro}. We may therefore
+assume $Q_1' Q_2' > x^{1/2 - \eps}$. Writing $Q_j' = x^{q_j'}$ and
+$Q_j = x^{q_j}$, this automatically forces
+\[
+  q_1' \;>\; \tfrac{1}{2} - \eps - q_2 \;\ge\; 0.21,
+  \qquad
+  q_2' \;>\; \tfrac{1}{2} - \eps - q_1 \;=\; \tfrac{1}{2} - \sigma + \eps \;\ge\; 0.005 + \eps,
+\]
+so both $Q_1'$ and $Q_2'$ are positive powers of $x$ throughout
+$\sigma \in [0.30, 0.495]$. Set $Q_3 := 1/2$ and $\nu_{q_3} := \one_{q_3 = 1}$
+(so $q_3 \sim Q_3$ selects $q_3 = 1$ identically, with $Q_3 \asymp 1$).
+
+In~(a), we apply Lichtman~\cite[Proposition~5.2]{Lichtman2023} with
+$\theta = 7/32$ and $Q_3 \asymp 1$. Its four defining inequalities are monotone
+increasing in $Q_1', Q_2'$ (as $5 - 2\theta = 73/16 > 0$), so it suffices to
+verify them at $(Q_1, Q_2)$. Let $q_2^{\circ} := \min(1 - 2\sigma, (2 - \theta - 2\sigma)/5)$,
+so $q_2 = q_2^{\circ} - 16\eps$. Then
+\begin{align*}
+  q_1 &= \sigma - 2\eps \;<\; \sigma - \eps,\\
+  2\sigma + q_2 &\le 1 - 16\eps \;<\; 1 - 8\eps,\\
+  \theta + \sigma + q_1 + 5 q_2 &\le \theta + 2\sigma - 2\eps + (2 - \theta - 2\sigma) - 80\eps
+    \;=\; 2 - 82\eps \;<\; 2 - 15\eps.
+\end{align*}
+For the fourth inequality, since $73(57 - 64\sigma) < 160(32 - 39\sigma)$ holds
+for all $\sigma < 137/224 = 0.6116\dots$ (hence on all of $[0.30, 0.495]$), one
+has $q_2^{\circ} \le (2 - \theta - 2\sigma)/5 < (2 - (2+2\theta)\sigma)/(5 - 2\theta)$,
+giving $(1 + 2\theta)\sigma + q_1 + (5 - 2\theta)q_2 < 2 - 15\eps$. All
+internal conditions of~\cite[Proposition~4.5, Lemmas~4.6--4.7]{Lichtman2023}
+likewise hold with strict slack throughout $[0.30, 0.495]$ (checked rationally
+in \texttt{scripts/verify\_semiprime\_q3\_eq\_1.py}). Summing over the
+$O((\log x)^2)$ dyadic pairs gives~(a).
+
+In~(b), we apply Pascadi~\cite[Proposition~4.4]{Pascadi2025} with
+$Q_3 \asymp 1$. Its three conditions~\cite[eq.~(4.15)]{Pascadi2025} are
+monotone increasing in $Q_1', Q_2'$, and at $(Q_1, Q_2)$ we have
+\[
+  q_1 \le \sigma - \eps, \qquad
+  2\sigma + q_2 \le 1 - 15\eps, \qquad
+  2\sigma + 5 q_2 \le 2 - 75\eps \le 2 - 40\eps.
+\]
+Summing over the $O((\log x)^2)$ dyadic pairs yields~(b).
+\end{proof}
+
+\begin{remark}[Relation to BFI Theorem~1, Maynard, and prime peak levels]\label{rem:q3-context}
+Both Lichtman~\cite[Proposition~5.2]{Lichtman2023} and
+Pascadi~\cite[Proposition~4.4]{Pascadi2025} build on Maynard's
+triply-well-factorable dispersion framework~\cite{MaynardII}, and as Lichtman
+notes in~\cite[Section~5]{Lichtman2023}, his Proposition~3.1 contains the
+classical double well-factorable dispersion theorem of
+Bombieri--Friedlander--Iwaniec~\cite[Theorem~1]{BFI1986} as the special case
+$R = 1$ (corresponding to $Q_3 = 1$). Remarkably, the peak levels $153/256 = (5-\theta)/8$
+and $5/8$ attained by Lemma~\ref{lem:q3-eq-1} with ordinary double
+well-factorable weights match the triply-well-factorable prime peaks of
+Lichtman~\cite[Theorem~1.7]{Lichtman2023} (at $\alpha = 1$) and
+Pascadi~\cite[Proposition~4.5]{Pascadi2025}, because at the critical point
+$N_1 = x^{1 - \bvartheta}$ the third modulus factor $Q_3$ collapses to $1$.
+\end{remark}
+
+We also record the Mertens sifting product for any sequence of integers
+$n \equiv a_0 \pmod d$ coprime to $P(z)$: its local density is $g(q) = 0$ for
+$q \mid a_0$ and $g(q) = (q-1)^{-1}$ for $q \nmid a_0$, giving
+\begin{equation}\label{eq:mertens}
+  V_{a_0}(z) \;:=\; \prod_{\substack{q < z \\ q \nmid a_0}} \left(1 - \frac{1}{q-1}\right)
+  \;=\; \frac{2\,\fS(a_0)\,e^{-\gamma}}{\log z}\bigl(1 + o(1)\bigr),
+\end{equation}
+uniformly in nonzero even $a_0$ (with $\Pi_{a_0}(N) = 2\fS(a_0)N/(\log N)^2$).
+
+\begin{proof}[Proof of Theorem~\ref{thm:semiprime}]
+Set $x := N/4$, $N_1 := x^\sigma$, $M_1 := x^{1-\sigma}$, and consider
+$\cC_2^{\mathrm{GB}} := \{N - p_1 p_2 : p_1 \sim N_1,\, p_2 \sim M_1\}$ (for
+$a_0 = N$ even, $\sigma = \sigma_{\mathrm{GB}} = 103/256$) and
+$\cC_2^{(2h)} := \{p_1 p_2 + 2h : p_1 \sim N_1,\, p_2 \sim M_1\}$ (for
+$a_0 = -2h$, $\sigma = \sigma_{\mathrm{tw}} = 3/8$). Every product satisfies
+$N/4 < p_1 p_2 \le N$ (strictly $< N$ when $N$ is even, as $p_1, p_2$ are odd),
+so there is no coupled boundary inequality, and $|\cC_2| \asymp_\sigma N/(\log N)^2$.
+For $z = N^\varpi$ with $\varpi < \sigma$, every $d \mid P(z)$ satisfies
+$\gcd(p_1 p_2, d) = 1$ identically, so $|\cC_{2,d}| - |\cC_2|/\varphi(d) = \Delta_{\alpha,\beta}(d; a_0)$
+with $\alpha_n = \one_{n \text{ prime},\, n \sim N_1}$ and
+$\beta_m = \one_{m \text{ prime},\, m \sim M_1}$.
+
+In~(a), fix $\varpi < 153/512$ and choose $\eps > 0$ so that
+$s := (153/256 - 18\eps)/\varpi > 2$. Applying Iwaniec's well-factorable
+lower-bound linear sieve~\cite{Iwaniec1980} of level $D = x^{153/256 - 18\eps}$
+with sifting limit $z = N^\varpi$ via Lemma~\ref{lem:q3-eq-1}(a) (noting
+$|a_0| = N = 4x < x^{1+\eps}$) yields
+\[
+  S(\cC_2^{\mathrm{GB}}, N^\varpi)
+  \;\gg_\varpi\; |\cC_2^{\mathrm{GB}}|\,V_N(N^\varpi)
+  \;\gg_\varpi\; \frac{\fS(N)\,N}{(\log N)^3},
+\]
+since $f_1(s) > 0$ for $s > 2$. Every $m = p_1 p_2$ has
+$\lpf(m) = p_1 > (N/4)^{103/256} > N^\varpi$, giving~\eqref{eq:thm-sp-gb-rough}
+(after removing at most $O(N^{1-\varpi})$ elements divisible by $N^\varpi$ when
+prime). Any colliding prime $q \mid N$ with $q > N^\varpi$ divides $p_1 p_2$
+only if $p_1 = q$ or $p_2 = q$, removing at most
+$\pi(2M_1) + \pi(2N_1) \ll N^{1 - 103/256}$ elements. Proposition~\ref{prop:reduction}(a)
+with $\ell = 1$ and $\delta_0 = 103/256$ gives $J(k) \ll_\varpi (k\log k)^{1/\varpi}$,
+and taking $\varpi = 0.2986$ ($1/\varpi = 3.34896\dots < 3.35$) gives $J(k) \ll k^{3.35}$.
+
+In~(b), fix $\varpi < 5/16$ and choose $\eps > 0$ so that
+$s := (5/8 - 16\eps)/\varpi > 2$. Applying Iwaniec's linear lower sieve of level
+$D = x^{5/8 - 16\eps}$ via Lemma~\ref{lem:q3-eq-1}(b) yields
+$S(\cC_2^{(2h)}, N^\varpi) \gg_{h,\varpi} N/(\log N)^3$ with
+$\lpf(m) = p_1 > (N/4)^{3/8} > N^\varpi$, giving~\eqref{eq:thm-sp-tw-rough}.
+Proposition~\ref{prop:reduction}(b) with $\ell = 1$ yields
+$J^{(2h)}(k) \ll_{h,\varpi} (k\log k)^{1/\varpi}$, and taking $\varpi = 0.31245$
+($1/\varpi = 3.20051\dots < 3.201$) gives $J^{(2h)}(k) \ll_h k^{3.201}$.
+\end{proof}
+
+% ============================================================================
+\section{Rough Shifted Primes: Three-Step Buchstab in \texorpdfstring{$\cD^-(D)$}{D-(D)} and Switching}\label{sec:sieve}
+% ============================================================================
+
+To prove Theorem~\ref{thm:primes} (and supply the prime lower bound
+$L_p(u_{\mathrm{sw}})$ in Theorem~\ref{thm:rough-union}), we work with
+\begin{align*}
+  \cA^{\mathrm{GB}} &:= \{\, N - p \;:\; p < N \,\} \qquad (a_0 = N \text{ even}),\\
+  \cA^{(2h)} &:= \{\, p + 2h \;:\; p \le N \,\} \qquad (a_0 = -2h,\; h \in \N).
+\end{align*}
+Here $X = \pi(N) \sim N/\log N$, and~\eqref{eq:mertens} gives
+$X V_{a_0}(N^u) = \Pi_{a_0}(N)\, e^{-\gamma} u^{-1}(1 + o(1))$ uniformly in even
+$a_0 = N$.
+
+\subsection{Linear-sieve supports, variable-level inputs, and the degenerate case}
+Following~\cite{Iwaniec1980,Lichtman2023,Pascadi2025}, define for $D \ge 1$:
 \begin{align*}
   \cD^+(D) &:= \bigl\{\, d = p_1\cdots p_r \;:\; p_1 \ge \dots \ge p_r,\;
                p_1\cdots p_{j-1} p_j^3 \le D \text{ for all odd } j \le r \,\bigr\},\\
   \cD^-(D) &:= \bigl\{\, d = p_1\cdots p_r \;:\; p_1 \ge \dots \ge p_r,\;
                p_1^2 \le D,\; p_1\cdots p_{j-1} p_j^3 \le D \text{ for all even } j \le r \,\bigr\},\\
   \cD^{\mathrm{well}}(D) &:= \bigl\{\, d = p_1\cdots p_r \;:\; p_1 \ge \dots \ge p_r,\;
-               p_1\cdots p_{j-1} p_j^2 \le D \text{ for all } j \le r \,\bigr\}.
+               p_1\cdots p_{j-1} p_j^2 \le D \text{ for all } j \le r \,\bigr\},
 \end{align*}
-Notice $\cD^\pm(D) \subset \cD^{\mathrm{well}}(D)$. Let $\widetilde{\lambda}_d^\pm$
-denote Iwaniec's well-factorable linear-sieve weights of level $D$ with fine
-discretization parameters $\upsilon, \eta > 0$ (supported on boxes
-$P_j < p_j \le P_j^{1+\eta}$ with $(P_1,\dots,P_r) \in \mathbf{D}_r^\pm(D^{1/(1+\eta)})$
-on the geometric grid $D^{\upsilon(1+\eta)^j}$). Let $F_1(s)$ and $f_1(s)$ be
-the standard linear-sieve functions, characterized by
+with $\cD^\pm(D) \subset \cD^{\mathrm{well}}(D)$, and let $\widetilde{\lambda}_d^\pm$
+be Iwaniec's discretized well-factorable weights on
+$(P_1,\dots,P_r) \in \mathbf{D}_r^\pm(D^{1/(1+\eta)})$ with parameters
+$\upsilon, \eta > 0$. Recall the standard linear-sieve functions
 \begin{equation}\label{eq:Ff-def}
   F_1(s) = \frac{2e^\gamma}{s}\quad (0 < s \le 3), \qquad
   f_1(s) = \frac{2e^\gamma \log(s-1)}{s}\quad (2 \le s \le 4),
 \end{equation}
-with $f_1(s) = 0$ for $s \le 2$, and $(s F_1(s))' = f_1(s-1)$ ($s > 3$),
-$(s f_1(s))' = F_1(s-1)$ ($s > 4$).
-
-We recall the two variable-level equidistribution theorems that serve as our
-analytic inputs, using Kim--Sarnak's exponent $\theta := 7/32$~\cite{KimSarnak2003}
-for the exceptional spectrum.
+with $f_1(s) = 0$ ($s \le 2$), $(s F_1(s))' = f_1(s-1)$ ($s > 3$), and
+$(s f_1(s))' = F_1(s-1)$ ($s > 4$). Using Kim--Sarnak's
+$\theta := 7/32$~\cite{KimSarnak2003}, we recall the variable-level prime
+estimates.
 
 \begin{theorem}[Lichtman~\cite{Lichtman2023}, Proposition~6.6 ($\alpha = 1$, Goldbach-uniform)]\label{thm:lichtman-input}
 Set $\theta = 7/32$, $\mu_1 := (1-\theta)/4 = 25/128$, and define
@@ -508,21 +770,21 @@ and for $t_3 \le t_2 \le t_1 \le \mu_1$,
 \end{equation}
 where $\psi(x,y) := x\cdot \one_{x \ge y}$ and
 \[
-  w_{\mathrm{GB}}(a,b,c) \;:=\; \psi\!\left(\min\!\left\{
-    \frac{(5-4\theta)-(3-4\theta)c}{8-6\theta},\;\;
-    \frac{5-\theta-3c}{8},\;\;
-    1 - 2b
-  \right\},\; \frac{1+a}{2}\right).
+  w_{\mathrm{GB}}(s_1,s_2,s_3) \;:=\; \psi\!\left(\min\!\left\{
+    \frac{(5-4\theta)-(3-4\theta)s_3}{8-6\theta},\;\;
+    \frac{5-\theta-3s_3}{8},\;\;
+    1 - 2s_2
+  \right\},\; \frac{1+s_1}{2}\right).
 \]
 Then for every $A, \eps > 0$, every $(D_1,\dots,D_r) \in \mathbf{D}_r^{\mathrm{well}}(x^{\bvartheta})$
 with $D_i = x^{t_i}$, and either \textup{(a)} $\bvartheta \le \bvartheta_{\mathrm{GB}}(t_1) - \eps$
 (any $r \ge 1$), or \textup{(b)} $t_1 \le \mu_1$, $r \ge 3$, and
 $\bvartheta \le \bvartheta_{\mathrm{GB}}(t_1, t_2, t_3) - \eps$, one has uniformly
-over $0 < |a| < x^{1+\eps}$:
+over $0 < |a_0| < x^{1+\eps}$:
 \begin{equation}\label{eq:lichtman-rem}
   \sum_{\substack{b = p_1\cdots p_r \\ D_i < p_i \le D_i^{1+\eta}}}
-  \sum_{\substack{d = bc \le x^{\bvartheta} \\ c \mid P(p_r),\; (d,a)=1}}
-  \widetilde{\lambda}^\pm(d)\left(\pi(x; d, a) - \frac{\pi(x)}{\varphi(d)}\right)
+  \sum_{\substack{d = bc \le x^{\bvartheta} \\ c \mid P(p_r),\; (d,a_0)=1}}
+  \widetilde{\lambda}^\pm(d)\left(\pi(x; d, a_0) - \frac{\pi(x)}{\varphi(d)}\right)
   \;\ll_{A,\eps}\; \frac{x}{(\log x)^A}.
 \end{equation}
 \end{theorem}
@@ -531,65 +793,51 @@ over $0 < |a| < x^{1+\eps}$:
 In~\cite[eq.~(6.4)]{Lichtman2023} the sixth argument inside the maximum is
 printed as $w(t_1,t_3,t_2)$, whereas the proof of~\cite[Proposition~6.1]{Lichtman2023}
 (display following~(6.8)) proves the symmetric pair $w(t_1,t_2,t_3)$ and
-$w(t_2,t_1,t_3)$ stated in~\eqref{eq:theta-gb-3} (this typographical correction
-was previously noted by Pascadi~\cite[p.~32]{Pascadi2025}). Similarly, the
-implied constant in~\cite[Proposition~6.6]{Lichtman2023} is uniform over
-$0 < |a| < x^{1+\eps}$ as established in~\cite[Theorem~1.7 and Proposition~5.2]{Lichtman2023}
-and used in~\cite[\S7.3]{Lichtman2023} with $x = a$.
+$w(t_2,t_1,t_3)$ stated in~\eqref{eq:theta-gb-3} (previously noted by
+Pascadi~\cite[p.~32]{Pascadi2025}). Uniformity of~\eqref{eq:lichtman-rem} over
+$0 < |a_0| < x^{1+\eps}$ follows from~\cite[Theorem~1.7 and Proposition~5.2]{Lichtman2023}
+as used in~\cite[\S7.3]{Lichtman2023} with $x = a_0$.
 \end{remark}
 
-Pascadi~\cite[Lemma~5.6]{Pascadi2025} also observed a minor degenerate edge
-case in~\cite[Lemma~6.3]{Lichtman2023} when $D/(Ab) < 1$ (so the upper bound
-$c \le D/(Ab)$ cannot be satisfied by a positive integer $c \ge 1$), and
-repaired it for fixed residues ($\alpha = 0$) via a two-factor greedy
-factorization. Because Theorem~\ref{thm:goldbach} requires
-Theorem~\ref{thm:lichtman-input} with $\alpha = 1$, we verify explicitly that
-the same two-factor greedy patch extends verbatim to every $\alpha \in [0,1]$.
+Pascadi~\cite[Lemma~5.6]{Pascadi2025} identified a degenerate edge case
+in~\cite[Lemma~6.3]{Lichtman2023} when $D/(Ab) < 1$ and repaired it for fixed
+residues ($\alpha = 0$). Because Theorem~\ref{thm:lichtman-input} is used at
+$\alpha = 1$, we record the extension to all $\alpha \in [0, 1]$.
 
 \begin{lemma}[Degenerate factorization case $D/(Ab) < 1$ for {$\alpha \in [0,1]$}]\label{lem:degenerate}
 Let $\alpha \in [0,1]$, $\theta = 7/32$, $0 < \delta < 10^{-5}$,
 $\bvartheta \in [1/2, 5/8)$, $D = x^{\bvartheta - 2\delta}$, and
-$A \in [x^\delta, x^{1/3 - \delta/2}]$, and define
-$u := \min\bigl(\frac{1-(1+\theta)\bvartheta}{3/2 - 2\theta},\, \frac{2-2\bvartheta-\alpha\theta}{3}\bigr)$
-as in~\cite[eq.~(6.6)]{Lichtman2023}. Suppose $A x^u > D$. Then every
-$d \in \cD^{\mathrm{well}}(D)$ admits a factorization $d = abc$ with $a \le A$
-satisfying the three inequalities~\cite[eq.~(6.3)]{Lichtman2023}:
+$A \in [x^\delta, x^{1/3 - \delta/2}]$, and set
+$u := \min\bigl(\frac{1-(1+\theta)\bvartheta}{3/2 - 2\theta},\, \frac{2-2\bvartheta-\alpha\theta}{3}\bigr)$.
+If $A x^u > D$, then every $d \in \cD^{\mathrm{well}}(D)$ admits a factorization
+$d = d_1 d_2 d_3$ with $d_1 \le A$ obeying~\cite[eq.~(6.3)]{Lichtman2023}:
 \begin{equation}\label{eq:lichtman-63}
-  A^2 b c^2 \le x^{1 - 3\delta}, \qquad
-  x^{\alpha\theta} A a b^5 c^2 \le x^{2 - 3\delta}, \qquad
-  (Ac/b)^{2\theta} A a b^5 c^2 \le x^{2 - 2\delta}.
+  A^2 d_2 d_3^2 \le x^{1 - 3\delta}, \qquad
+  x^{\alpha\theta} A d_1 d_2^5 d_3^2 \le x^{2 - 3\delta}, \qquad
+  (Ad_3/d_2)^{2\theta} A d_1 d_2^5 d_3^2 \le x^{2 - 2\delta}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-If $A > D$, take $(a, b, c) := (d, 1, 1)$; then $a = d \le D < A$ and
-$A^2 \le x^{2/3} < x^{1-3\delta}$,
-$x^{\alpha\theta} A d \le x^{\theta + 1/3 + 5/8} < x^{2-3\delta}$, and
-$A^{1+2\theta} d \le x^{(1+2\theta)/3 + 5/8} < x^{2-2\delta}$.
-Otherwise $D x^{-u} < A \le D$, so $(D_1, D_2) := (A, D/A)$ satisfies
-$D_1, D_2 \ge 1$, $D_1 D_2 = D$, and $D_2 = D/A < x^u$. By the two-factor
-greedy algorithm~\cite[Lemma~5.6]{Pascadi2025} applied to
-$d \in \cD^{\mathrm{well}}(D)$, there exist positive integers $a \le D_1 = A$
-and $b \le D_2 = D/A < x^u$ with $d = ab$. Setting $c := 1$, we verify all
-three inequalities in~\eqref{eq:lichtman-63}:
+If $A > D$, take $(d_1, d_2, d_3) := (d, 1, 1)$; all three inequalities
+in~\eqref{eq:lichtman-63} hold immediately since $A \le x^{1/3}$ and
+$D \le x^{5/8}$. Otherwise $D x^{-u} < A \le D$, so $(D_1, D_2) := (A, D/A)$
+satisfies $D_1, D_2 \ge 1$, $D_1 D_2 = D$, and $D_2 < x^u$. The two-factor
+greedy algorithm~\cite[Lemma~5.6]{Pascadi2025} gives $d = d_1 d_2$ with
+$d_1 \le A$ and $d_2 \le D/A < x^u$. Taking $d_3 := 1$ and using
+$3 - 4\theta = 17/8 > 0$ together with $3u \le 2 - 2\bvartheta - \alpha\theta$
+and $(3 - 4\theta)u \le 2 - (2+2\theta)\bvartheta$, we verify
 \begin{align*}
-  A^2 b c^2 &= A^2 b \;\le\; A D \;\le\; x^{1/3 - \delta/2 + 5/8 - 2\delta} \;=\; x^{23/24 - 5\delta/2} \;<\; x^{1-3\delta},\\
-  x^{\alpha\theta} A a b^5 c^2 &\le x^{\alpha\theta} (Ab)^2 b^3 \;\le\; x^{\alpha\theta} D^2 x^{3u}
-    \;\le\; x^{\alpha\theta + 2\bvartheta + 3u - 4\delta} \;\le\; x^{2 - 4\delta},\\
-  (Ac/b)^{2\theta} A a b^5 c^2 &\le (Ab)^{2+2\theta} b^{3-4\theta}
-    \;\le\; D^{2+2\theta} x^{(3-4\theta)u}
-    \;\le\; x^{(2+2\theta)\bvartheta + (3-4\theta)u - (4+4\theta)\delta} \;\le\; x^{2 - 2\delta},
+  A^2 d_2 d_3^2 &= A^2 d_2 \;\le\; A D \;\le\; x^{23/24 - 5\delta/2} \;<\; x^{1-3\delta},\\
+  x^{\alpha\theta} A d_1 d_2^5 d_3^2 &\le x^{\alpha\theta} (Ad_2)^2 d_2^3 \;\le\; x^{\alpha\theta} D^2 x^{3u}
+    \;\le\; x^{2 - 4\delta},\\
+  (Ad_3/d_2)^{2\theta} A d_1 d_2^5 d_3^2 &\le (Ad_2)^{2+2\theta} d_2^{3-4\theta}
+    \;\le\; D^{2+2\theta} x^{(3-4\theta)u} \;\le\; x^{2 - 2\delta}.\qedhere
 \end{align*}
-where the last two lines use $3 - 4\theta = 17/8 > 0$ together with the
-defining inequalities $3u \le 2 - 2\bvartheta - \alpha\theta$ and
-$(3 - 4\theta)u \le 2 - (2+2\theta)\bvartheta$.
 \end{proof}
 
-\begin{theorem}[Pascadi~\cite{Pascadi2025}, Theorem~5.4 (fixed residue $a \neq 0$)]\label{thm:pascadi-input}
-Set $\mu_0 := 1/4$ and define
-\begin{equation}\label{eq:theta-tw-1}
-  \bvartheta_{\mathrm{tw}}(t) \;:=\; \min\!\left(\frac{1+t}{2},\; \frac{2-3t}{2}\right),
-\end{equation}
+\begin{theorem}[Pascadi~\cite{Pascadi2025}, Theorem~5.4 (fixed residue $a_0 \neq 0$)]\label{thm:pascadi-input}
+Set $\mu_0 := 1/4$, $\bvartheta_{\mathrm{tw}}(t) := \min\bigl(\frac{1+t}{2},\, \frac{2-3t}{2}\bigr)$,
 and for $t_3 \le t_2 \le t_1 \le 1/4$,
 \begin{equation}\label{eq:theta-tw-3}
 \begin{split}
@@ -601,292 +849,168 @@ and for $t_3 \le t_2 \le t_1 \le 1/4$,
      \psi\bigl(\bvartheta_{\mathrm{tw}}(t_2+t_3),\, 2t_1+t_2+t_3\bigr) \,\Bigr\},
 \end{split}
 \end{equation}
-where $w_{\mathrm{tw}}(a,b,c) := \psi(\min\{(5-3c)/8,\, 1-2b\},\, (1+a)/2)$.
-Then for fixed $a \in \Z\setminus\{0\}$, every $A, \eps > 0$, every
+where $w_{\mathrm{tw}}(s_1,s_2,s_3) := \psi(\min\{(5-3s_3)/8,\, 1-2s_2\},\, (1+s_1)/2)$.
+Then for fixed $a_0 \in \Z\setminus\{0\}$, every $A, \eps > 0$, every
 $(D_1,\dots,D_r) \in \mathbf{D}_r^{\mathrm{well}}(x^{\bvartheta})$, and either
 \textup{(a)} $\bvartheta \le \max(\frac{1}{2}, \bvartheta_{\mathrm{tw}}(t_1)) - \eps$
 (any $r \ge 1$), or \textup{(b)} $t_1 \le 1/4$, $r \ge 3$, and
-$\bvartheta \le \bvartheta_{\mathrm{tw}}(t_1, t_2, t_3) - \eps$, the remainder
-estimate~\eqref{eq:lichtman-rem} holds with implied constant depending on $a, A, \eps$.
-(The Bombieri--Vinogradov floor $1/2$ suffices; no separate $4/7$ floor is needed.)
+$\bvartheta \le \bvartheta_{\mathrm{tw}}(t_1, t_2, t_3) - \eps$,~\eqref{eq:lichtman-rem}
+holds with implied constant depending on $a_0, A, \eps$.
 \end{theorem}
 
 \subsection{Three-step Buchstab decomposition strictly inside \texorpdfstring{$\cD^-(D)$}{D-(D)}}
-Starting from an initial threshold $u_0 \in (0, \mu)$ ($\mu = \mu_1$ for
-Goldbach, $\mu = 1/4$ for fixed shift), we apply Buchstab's identity once to
-$S(\cA, N^\varpi)$:
-\begin{equation}\label{eq:buchstab-1}
-  S(\cA, N^\varpi) \;=\; S(\cA, N^{u_0}) \;-\; \sum_{N^{u_0} \le p_1 < N^\varpi} S(\cA_{p_1}, p_1).
-\end{equation}
-For $p_1 = N^u$ with $u \in [u_0, \mu]$, we allow up to two further Buchstab
-iterations to tighten the upper bound on $S(\cA_{p_1}, p_1)$: choosing
-$v_0 \in (0, u)$,
-\begin{equation}\label{eq:buchstab-2}
-  S(\cA_{p_1}, p_1) \;=\; S(\cA_{p_1}, N^{v_0})
-  \;-\; \sum_{N^{v_0} \le p_2 < p_1} S(\cA_{p_1 p_2}, p_2),
-\end{equation}
-and for $p_2 = N^v \in [N^{v_0}, p_1)$ choosing $w_0 \in (0, v)$,
-\begin{equation}\label{eq:buchstab-3}
-  S(\cA_{p_1 p_2}, p_2) \;=\; S(\cA_{p_1 p_2}, N^{w_0})
-  \;-\; \sum_{N^{w_0} \le p_3 < p_2} S(\cA_{p_1 p_2 p_3}, p_3).
-\end{equation}
-We bound $S(\cA, N^{u_0})$ and $S(\cA_{p_1 p_2}, N^{w_0})$ from \emph{below}
-using Iwaniec's lower-bound weights $\widetilde{\lambda}^-$, and bound
-$S(\cA_{p_1}, N^{v_0})$ and $S(\cA_{p_1 p_2 p_3}, p_3)$ from \emph{above} using
-$\widetilde{\lambda}^+$. The following elementary lemma confirms that every
-resulting composite modulus $d$ remains strictly inside the lower-bound support
-$\cD^-(D)$ of Theorems~\ref{thm:lichtman-input} and~\ref{thm:pascadi-input}.
+Starting from $u_0 \in (0, \mu)$ ($\mu = \mu_1$ for Goldbach, $\mu = 1/4$ for
+fixed shift), we expand $S(\cA, N^\varpi)$ via up to three Buchstab steps:
+\begin{align}
+  S(\cA, N^\varpi) &= S(\cA, N^{u_0}) - \sum_{N^{u_0} \le p_1 < N^\varpi} S(\cA_{p_1}, p_1),\label{eq:buchstab-1}\\
+  S(\cA_{p_1}, p_1) &= S(\cA_{p_1}, N^{v_0}) - \sum_{N^{v_0} \le p_2 < p_1} S(\cA_{p_1 p_2}, p_2)
+  \qquad (p_1 = N^u,\; u \in [u_0, \mu]),\label{eq:buchstab-2}\\
+  S(\cA_{p_1 p_2}, p_2) &= S(\cA_{p_1 p_2}, N^{w_0}) - \sum_{N^{w_0} \le p_3 < p_2} S(\cA_{p_1 p_2 p_3}, p_3)
+  \qquad (p_2 = N^v \in [N^{v_0}, p_1)).\label{eq:buchstab-3}
+\end{align}
+We lower-bound $S(\cA, N^{u_0})$ and $S(\cA_{p_1 p_2}, N^{w_0})$ using
+$\widetilde{\lambda}^-$, and upper-bound both $S(\cA_{p_1}, N^{v_0})$ and
+$S(\cA_{p_1 p_2 p_3}, p_3)$ using $\widetilde{\lambda}^+$.
 
 \begin{lemma}[Strict $\cD^-(D)$ support preservation]\label{lem:support}
 Let $D = N^{\bvartheta}$ with $\bvartheta \in (1/2, 5/8]$, and let
 $p_1 > p_2 > p_3$ be primes with $p_j = N^{t_j}$ and $t_1 \le \mu \le 1/4$.
 \begin{enumerate}
-\item[(i)] \textup{(Small number of factors $r \le 2$).} Any squarefree integer
-$d = p_1 \cdots p_r$ with $r \le 2$ and $\gpf(d) = p_1 \le N^\mu$ satisfies
-$d \le N^{2 t_1} < N^{(1+t_1)/2 - \delta} = N^{\bvartheta(t_1) - \delta}$ for
-$\delta = (1 - 3\mu)/4 \ge 1/16$, and is therefore handled automatically by
-part~\textup{(a)} of Theorem~\ref{thm:lichtman-input} or~\ref{thm:pascadi-input}
-(and by Bombieri--Vinogradov whenever $t_1 + t_2 < 1/2$).
-\item[(ii)] \textup{(Depth 1: $S(\cA_{p_1}, N^{v_0})$).} If
-$c \in \cD^+(D/p_1)$ with $\gpf(c) < p_1$, then $d = p_1 c \in \cD^-(D)$
-whenever $2 t_1 \le \bvartheta$. (This always holds for $t_1 \le \mu \le 1/4$,
-and for $t_1 > \mu$ holds whenever $t_1 \le u_{\max}$, where
-$u_{\max} = 57/224$ for Goldbach and $u_{\max} = 2/7$ for fixed shift.)
-\item[(iii)] \textup{(Depth 2: $S(\cA_{p_1 p_2}, N^{w_0})$).} If
-$c \in \cD^-(D/(p_1 p_2))$ with $\gpf(c) < p_2$ and $t_1 + 3 t_2 \le \bvartheta$,
-then $d = p_1 p_2 c \in \cD^-(D)$.
-\item[(iv)] \textup{(Depth 3: $S(\cA_{p_1 p_2 p_3}, p_3)$).} If
-$c \in \cD^+(D/(p_1 p_2 p_3))$ with $\gpf(c) < p_3$ and $t_1 + 3 t_2 \le \bvartheta$,
-then $d = p_1 p_2 p_3 c \in \cD^-(D)$ and $\omega(d) \ge 3$.
+\item[(i)] Any squarefree $d = p_1\cdots p_r$ with $r \le 2$ and
+$\gpf(d) = p_1 \le N^\mu$ satisfies
+$d \le N^{2t_1} < N^{(1+t_1)/2 - \delta} = N^{\bvartheta(t_1) - \delta}$
+($\delta = (1-3\mu)/4 \ge 1/16$), so it is covered by part~\textup{(a)} of
+Theorem~\ref{thm:lichtman-input} or~\ref{thm:pascadi-input}.
+\item[(ii)] If $c \in \cD^+(D/p_1)$ with $\gpf(c) < p_1$ and
+$2 t_1 \le \bvartheta$, then $d = p_1 c \in \cD^-(D)$ (valid for all
+$t_1 \le u_{\max}$, where $u_{\max} = 57/224$ for Goldbach and $2/7$ for fixed
+shift).
+\item[(iii)] If $c \in \cD^-(D/(p_1 p_2))$ with $\gpf(c) < p_2$ and
+$t_1 + 3 t_2 \le \bvartheta$, then $d = p_1 p_2 c \in \cD^-(D)$.
+\item[(iv)] If $c \in \cD^+(D/(p_1 p_2 p_3))$ with $\gpf(c) < p_3$ and
+$t_1 + 3 t_2 \le \bvartheta$, then $d = p_1 p_2 p_3 c \in \cD^-(D)$ and
+$\omega(d) \ge 3$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Part~(i) follows immediately from $2t_1 < (1+t_1)/2 \iff t_1 < 1/3$, and
-$\mu \le 1/4$.
-For~(ii), write $c = p_2 \cdots p_r \in \cD^+(D/p_1)$ with
-$p_1 > p_2 > \dots > p_r$, and set $q_i := p_{i+1}$ for $1 \le i \le r-1$.
-The defining inequalities of $c \in \cD^+(D/p_1)$ read
-$q_1 \cdots q_{j-1} q_j^3 \le D/p_1$ for all odd $j \le r - 1$. Setting
-$m := j + 1$, as $j$ runs over all odd integers $1 \le j \le r - 1$, the index
-$m$ runs over all even integers $2 \le m \le r$, and
-$q_1 \cdots q_{j-1} q_j^3 \le D/p_1 \iff p_1 p_2 \cdots p_{m-1} p_m^3 \le D$.
-Together with $p_1^2 \le D$ ($2t_1 \le \bvartheta$), this gives $d = p_1 c \in \cD^-(D)$.
-For~(iii), write $c = p_3 \cdots p_r \in \cD^-(D/(p_1 p_2))$. Then $p_1^2 \le D$,
-the $m = 2$ condition $p_1 p_2^3 \le D$ holds by assumption $t_1 + 3t_2 \le \bvartheta$,
-and for every even $m \ge 4$, $m' = m - 2 \ge 2$ is even, so
-$p_3 \cdots p_{m-1} p_m^3 \le D/(p_1 p_2) \iff p_1 \cdots p_{m-1} p_m^3 \le D$.
-Thus $d = p_1 p_2 c \in \cD^-(D)$.
-For~(iv), write $c = p_4 \cdots p_r \in \cD^+(D/(p_1 p_2 p_3))$. Again
-$p_1^2 \le D$ and $p_1 p_2^3 \le D$ hold by $t_1 + 3t_2 \le \bvartheta$
-(which also covers $c = 1$, where $d = p_1 p_2 p_3$ has $\omega(d) = 3$).
-For every even $m \ge 4$, $m' = m - 3 \ge 1$ is odd, so the $\cD^+(D/(p_1 p_2 p_3))$
-condition at $m'$ is equivalent to $p_1 \cdots p_{m-1} p_m^3 \le D$. Hence
-$d = p_1 p_2 p_3 c \in \cD^-(D)$ and $\omega(d) \ge 3$.
+Part~(i) follows from $2t_1 < (1+t_1)/2 \iff t_1 < 1/3$.
+For~(ii), write $c = p_2 \cdots p_r \in \cD^+(D/p_1)$ and set $q_i := p_{i+1}$;
+as $j$ runs over odd $1 \le j \le r-1$, $m := j+1$ runs over even
+$2 \le m \le r$, and $q_1\cdots q_{j-1} q_j^3 \le D/p_1 \iff p_1\cdots p_{m-1} p_m^3 \le D$.
+Together with $p_1^2 \le D$, this gives $p_1 c \in \cD^-(D)$.
+For~(iii), $p_1^2 \le D$ and $p_1 p_2^3 \le D$ hold by $t_1 + 3t_2 \le \bvartheta$,
+and even $m \ge 4$ shifts to even $m' = m - 2 \ge 2$ in $\cD^-(D/(p_1 p_2))$.
+For~(iv), $p_1^2 \le D$ and $p_1 p_2^3 \le D$ again hold (covering $c = 1$,
+where $\omega(p_1 p_2 p_3) = 3$), while even $m \ge 4$ shifts to odd
+$m' = m - 3 \ge 1$ in $\cD^+(D/(p_1 p_2 p_3))$.
 \end{proof}
 
-Notice that when $p_1, p_2, p_3$ are restricted to Iwaniec's geometric grid
-intervals $(D_j, D_j^{1+\eta}]$, the same parity shift shows that
-$\mathbf{1}_{D_1 < p_1 \le D_1^{1+\eta}} \widetilde{\lambda}_{D/D_1}^+(c)$
-coincides with the restriction of $-\widetilde{\lambda}_D^-(p_1 c)$ to $D_1$
-(up to rescaling $D$ by $N^{-O(\eta)}$, absorbed into $-\eps$), and similarly
-for depths~2 and~3. Summing over the $O_{\upsilon,\eta}(1)$ fine intervals inside
-each macroscopic box $I_i \times I_j \times I_k$ (with boundary boxes contributing
-$O(\eta)\,\Pi_a(N) \to 0$ as $\eta \to 0^+$) therefore invokes
+Restricting $p_1, p_2, p_3$ to Iwaniec's geometric grid intervals
+$(D_j, D_j^{1+\eta}]$ yields the exact restrictions of $\pm \widetilde{\lambda}_D^-$
+(up to $N^{-O(\eta)}$ absorbed into $-\eps$), invoking
 Theorems~\ref{thm:lichtman-input} and~\ref{thm:pascadi-input} verbatim.
 
-\subsection{Chen--Iwaniec switching for \texorpdfstring{$u > u_{\mathrm{sw}}$}{u > u\_sw}}
-For large $u \in [1/4, 1/3]$, where $2u$ approaches or exceeds $\bvartheta(u)$,
-we replace the direct upper bound on $S(\cA_{p_1}, p_1)$ by Chen--Iwaniec
-switching~\cite{Chen1973}. For a small interval $[u_a, u_b] \subset [1/4, 1/3]$,
-every prime $p \le N$ counted in $\sum_{N^{u_a} \le p_1 < N^{u_b}} S(\cA_{p_1}, p_1)$
-satisfies $a - p = p_1 m$ (respectively $p + 2h = p_1 m$) with
-$p_1 \in [N^{u_a}, N^{u_b})$, $\lpf(m) \ge p_1$, and $p_1 m < N$ (for Goldbach;
-$p_1 m \le N + 2h$ for fixed shift). Discarding the negligible subset
-$p_1 m < N / (\log N)^{10}$---which contains at most
-$N / (\log N)^{10} = o(\Pi_a(N))$ integers---we obtain the switched sequence
-\[
-  \cB_{[u_a, u_b]} \;:=\; \bigl\{\, |a - p_1 m| \;:\;
-  N^{u_a} \le p_1 < N^{u_b},\; \lpf(m) \ge p_1,\;
-  N(\log N)^{-10} \le p_1 m < N \,\bigr\}
-\]
-(for fixed shift $a = -2h$, replacing $a - p_1 m$ by $p_1 m - 2h$ and
-$p_1 m \le N + 2h$). By Buchstab's asymptotic for rough numbers, since
-$\frac{\log(N/p_1)}{\log p_1} = \frac{1}{u} - 1 \in [2, 3]$,
+\subsection{Chen--Iwaniec switching and proof of Theorem~\ref{thm:primes}}
+For $[u_a, u_b] \subset (0.16, 0.35)$, discarding the negligible subset
+$q m < N(\log N)^{-10}$ ($O(N(\log N)^{-10}) = o(\Pi_{a_0}(N))$), define the
+switched sequence
+\begin{equation}\label{eq:Bu-def}
+\begin{split}
+  \cB_{[u_a, u_b]}^{(a_0)} \;:=\; \bigl\{\, |a_0 - q m| \;:\;&
+  N^{u_a} \le q < N^{u_b} \text{ prime},\; \lpf(m) \ge q,\\
+  &N(\log N)^{-10} \le q m \le N + \max(0, -a_0) \,\bigr\}
+\end{split}
+\end{equation}
+(with $q m < N$ when $a_0 = N > 0$). By Buchstab's rough-number asymptotic
+$\Phi(N/q, q) \sim (N/(q \log q))\,\omega(\log(N/q)/\log q)$ and partial
+summation over primes $q \in [N^{u_a}, N^{u_b})$,
 \begin{equation}\label{eq:Bu-size}
-  \#\cB_{[u_a, u_b]} \;=\; \frac{N}{\log N}
-  \left(\int_{u_a}^{u_b} \frac{\omega(1/u - 1)}{u^2}\,du + o(1)\right),
+  \#\cB_{[u_a, u_b]}^{(a_0)} \;=\; \frac{N}{\log N}
+  \left(\int_{u_a}^{u_b} \frac{\omega(1/u - 1)}{u^2}\,du + o(1)\right)
+  \;=\; \frac{N}{\log N}
+  \left(\frac{\omega(1/u_a)}{u_a} - \frac{\omega(1/u_b)}{u_b} + o(1)\right),
 \end{equation}
-where on $t \in [2, 3]$ Buchstab's function has the exact closed form
-\begin{equation}\label{eq:omega-closed}
-  \omega(t) \;=\; \frac{1 + \log(t - 1)}{t}
-  \quad\Longrightarrow\quad
-  \frac{\omega(1/u - 1)}{u^2} \;=\; \frac{1 + \log(1/u - 2)}{u(1 - u)}
-  \qquad (u \in [1/4, 1/3]).
-\end{equation}
-Moreover, for every prime $r < z \le N^{u_a}$, every integer $n = p_1 m$ in
-$\cB_{[u_a, u_b]}$ has $\lpf(n) = p_1 > r$, so $\gcd(n, r) = 1$. Thus
-$r \mid (a - n)$ is impossible when $r \mid a$ and holds for $n \equiv a \pmod r$
-(density $(r-1)^{-1}$) when $r \nmid a$. The local sifting product of
-$\cB_{[u_a, u_b]}$ is therefore identical to $V_a(z)$ in~\eqref{eq:mertens}.
+where the second equality follows from Buchstab's differential-delay equation
+$(t\,\omega(t))' = \omega(t - 1)$ ($t \ge 2$) via the substitution $t = 1/u - 1$.
+For any sifting limit $z_* \le N^{u_a}$, every element $q m$ has
+$\lpf(q m) = q \ge N^{u_a} \ge z_*$, so $\gcd(q m, d) = 1$ holds identically for
+every $d \mid P(z_*)$, and the local sifting product of $\cB_{[u_a, u_b]}^{(a_0)}$
+is again $V_{a_0}(z_*)$ in~\eqref{eq:mertens}.
 
-\begin{lemma}[Linear-sieve equidistribution for decoupled Type~II convolutions]\label{lem:type2-transfer}
-Let $M_1 N_1 \asymp x$ with $x^{2\delta} \le N_1 \le x^{1/3 - \delta/2}$
-($0 < \delta < 10^{-5}$), let $(\alpha_n)_{n \sim N_1}$ and $(\beta_m)_{m \sim M_1}$
-be $1$-bounded sequences such that $\alpha_n$ is supported on
-$\lpf(n) \ge z_0 := x^{1/(\log\log x)^3}$ and obeys the Siegel--Walfisz
-condition~\cite[Definition~2.1]{Lichtman2023}, and write
-\[
-  \Delta_{\alpha * \beta}(d; a) \;:=\;
-  \sum_{n \sim N_1} \alpha_n \sum_{m \sim M_1} \beta_m
-  \left(\one_{mn \equiv a \pmod d} - \frac{\one_{(mn, d)=1}}{\varphi(d)}\right).
-\]
+\begin{lemma}[Type~II transfer and certified switching constants]\label{lem:switching}
+Let $0 < u_a < u_b < 0.35$.
 \begin{enumerate}
-\item[(a)] \textup{(Fixed $a \neq 0$, upper-bound weights).} For Iwaniec's
-upper-bound weights $\widetilde{\lambda}_d^+$ of level $D = x^{3/5 - \eps}$
-(with $\upsilon, \eta$ sufficiently small in terms of $\eps$), every $A > 0$,
-and fixed $a \in \Z\setminus\{0\}$,
-\[
-  \sum_{\substack{d \le D \\ (d, a)=1}} \widetilde{\lambda}_d^+\,\Delta_{\alpha * \beta}(d; a)
-  \;\ll_{a,A,\eps}\; \frac{x}{(\log x)^A}.
-\]
-\item[(b)] \textup{(Uniform $0 < |a| < x^{1+\eps}$, well-factorable weights).}
-For any $(D_1,\dots,D_r) \in \mathbf{D}_r^{\mathrm{well}}(x^{\bvartheta})$
-with $D_i = x^{t_i}$ satisfying either \textup{(i)} $\bvartheta \le \bvartheta_{\mathrm{GB}}(t_1) - \eps$,
-or \textup{(ii)} $t_1 \le \mu_1$, $r \ge 3$, and
-$\bvartheta \le \bvartheta_{\mathrm{GB}}(t_1, t_2, t_3) - \eps$, and either sign
-$\widetilde{\lambda}^\pm$, one has uniformly over $0 < |a| < x^{1+\eps}$:
-\[
-  \sum_{\substack{b = p_1\cdots p_r \\ D_i < p_i \le D_i^{1+\eta}}}
-  \sum_{\substack{d = bc \le x^{\bvartheta} \\ c \mid P(p_r),\; (d,a)=1}}
-  \widetilde{\lambda}^\pm(d)\,\Delta_{\alpha * \beta}(d; a)
-  \;\ll_{A,\eps}\; \frac{x}{(\log x)^A}.
-\]
+\item[(a)] \textup{(Pure Bombieri--Vinogradov, any $a_0 \in \{N, -2h\}$).} If
+$u_a \ge 1/6$ and $z_* := N^{1/6}$, then
+$S(\cB_{[u_a, u_b]}^{(a_0)}, z_*) \le (4 + o(1))\,\Pi_{a_0}(N)\int_{u_a}^{u_b} \omega(1/u-1) u^{-2}\,du$.
+\item[(b)] \textup{(Fixed shift $a_0 = -2h$).} If $[u_a, u_b] \subset [1/5, 3/8]$
+and $z_* := N^{1/5}$, then
+$S(\cB_{[u_a, u_b]}^{(-2h)}, z_*) \le (\frac{10}{3} + o(1))\,\Pi_{2h}(N)\int_{u_a}^{u_b} \omega(1/u-1) u^{-2}\,du$.
+\item[(c)] \textup{(Goldbach $a_0 = N$).} If $[u_a, u_b] \subset [25/128, 1/3 - \delta]$
+($\delta > 0$ fixed) and $z_* := N^{25/128}$, then uniformly for all
+sufficiently large even $N$,
+$S(\cB_{[u_a, u_b]}^{(N)}, z_*) \le (3.4421 + o(1))\,\Pi_N(N)\int_{u_a}^{u_b} \omega(1/u-1) u^{-2}\,du$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Each Iwaniec weight $\widetilde{\lambda}^\pm$ is a linear combination of
-$O_{\upsilon,\eta}(1)$ characteristic functions of boxes
-$d = p_1\cdots p_s$ with $p_j \in (P_j, P_j^{1+\eta}]$ and
-$(P_1,\dots,P_s) \in \mathbf{D}_s^\pm(D^{1/(1+\eta)})$.
-In~(a), Pascadi's factorization~\cite[Proposition~5.2]{Pascadi2025} partitions
-the indices $\{1,\dots,s\}$ of each box $(P_1,\dots,P_s) \in \mathbf{D}_s^+(D^{1/(1+\eta)})$
-into three blocks $(d_1, d_2, d_3)$ obeying~\cite[eq.~(4.15)]{Pascadi2025}
-(since the factorization depends only on the box vector $(P_1,\dots,P_s)$ up to
-$x^{O(\eta)}$ factors), after which Pascadi's convolution
-estimate~\cite[Proposition~4.4]{Pascadi2025} gives the claimed bound directly
-(as in the proof of~\cite[Theorem~1.3(ii)]{Pascadi2025}, without needing
-Heath-Brown's identity or Type~I estimates because $\alpha * \beta$ is already
-in Type~II form).
-In~(b), Lichtman's factorization~\cite[Proposition~6.1]{Lichtman2023} together
-with Lemma~\ref{lem:degenerate} partitions each box vector into three blocks
-$(q_1, q_2, q_3)$ obeying the four constraints of~\cite[Proposition~5.2]{Lichtman2023}
-(with $A = N_1 x^{-\delta} \in [x^\delta, x^{1/3-\delta/2}]$), and
-applying~\cite[Proposition~5.2]{Lichtman2023} yields the uniform bound over
-$0 < |a| < x^{1+\eps}$.
-\end{proof}
+Splitting $N(\log N)^{-10} \le q m \le N + \max(0, -a_0)$ into $O(\log\log N)$
+dyadic blocks $x < q m \le 2x$ and applying fine
+dissection~\cite[Lemma~4.2]{Lichtman2023} decouples
+$q \in \cI_1 = (P_1, P_1(1+(\log N)^{-C})]$ and
+$m \in \cI_2 = (M_1, M_1(1+(\log N)^{-C})]$ with $\lpf(m) \ge P_1$ at boundary
+cost $o(\Pi_{a_0}(N))$. Here $\alpha_q = \one_{q \text{ prime},\, q \in \cI_1}$
+is $1$-bounded, Siegel--Walfisz, supported on $\lpf(q) \ge N^{u_a} > z_0$, and
+$\beta_m = \one_{m \in \cI_2,\, \lpf(m) \ge P_1}$ is $1$-bounded.
 
-\begin{lemma}[Certified switching constants]\label{lem:switching}
-Let $[u_a, u_b] \subset [1/4, 0.32]$.
-\begin{enumerate}
-\item[(a)] \textup{(Fixed shift $a = -2h$).} For every sufficiently large $N$,
-\begin{equation}\label{eq:sw-tw}
-  \sum_{N^{u_a} \le p_1 < N^{u_b}} S\bigl(\cA^{(2h)}_{p_1}, p_1\bigr)
-  \;\le\; \bigl(C_{\mathrm{sw}}^{\mathrm{tw}} + o(1)\bigr)\,\Pi_{2h}(N)
-          \int_{u_a}^{u_b} \frac{\omega(1/u - 1)}{u^2}\,du,
-  \qquad C_{\mathrm{sw}}^{\mathrm{tw}} = \frac{10}{3}.
-\end{equation}
-\item[(b)] \textup{(Goldbach $a = N$).} Uniformly for all sufficiently large
-even $N$,
-\begin{equation}\label{eq:sw-gb}
-  \sum_{N^{u_a} \le p_1 < N^{u_b}} S\bigl(\cA^{\mathrm{GB}}_{p_1}, p_1\bigr)
-  \;\le\; \bigl(C_{\mathrm{sw}}^{\mathrm{GB}} + o(1)\bigr)\,\Pi_N(N)
-          \int_{u_a}^{u_b} \frac{\omega(1/u - 1)}{u^2}\,du,
-  \qquad C_{\mathrm{sw}}^{\mathrm{GB}} = 3.4421.
-\end{equation}
-\end{enumerate}
-\end{lemma}
+In~(a), Bombieri--Vinogradov for Type~II convolutions~\cite[Theorem~17.4]{OperaDeCribro}
+gives level $D = x^{1/2 - \eps}$ uniformly in $a_0$; sifting up to
+$z_* = N^{1/6}$ ($s = 3$) gives $e^{-\gamma} F_1(3)/(1/6) = 4$.
 
-\begin{proof}
-Decompose the range $N(\log N)^{-10} \le p_1 m < N$ into $O(\log\log N)$ dyadic
-blocks $x < p_1 m \le 2x$, and on each dyadic block apply fine dissection
-(as in~\cite[Lemma~4.2]{Lichtman2023}) to partition $p_1$ and $m$ into intervals
-$\cI_1 = (P_1, P_1(1 + (\log N)^{-C})]$ and $\cI_2 = (M_1, M_1(1 + (\log N)^{-C})]$
-of relative width $(\log N)^{-C}$, replacing $\lpf(m) \ge p_1$ by
-$\lpf(m) \ge P_1$ at a total boundary cost of $O(N (\log N)^{-C+2}) = o(\Pi_a(N))$
-for $C$ sufficiently large. On each decoupled box, $\alpha_n := \one_{n \text{ prime},\, n \in \cI_1}$
-is $1$-bounded, supported on $\lpf(n) = n \ge N^{1/4} > z_0$, and satisfies
-the Siegel--Walfisz condition (as the difference of two prime-counting
-indicators on $[1, P_1(1+(\log N)^{-C})]$ and $[1, P_1]$), while
-$\beta_m := \one_{m \in \cI_2,\, \lpf(m) \ge P_1}$ is $1$-bounded. Furthermore,
-$P_1 \in [N^{1/4}, N^{0.32}] \subset [x^{2\delta}, x^{1/3 - \delta/2}]$ for small
-$\delta > 0$.
+In~(b), we split $[u_a, u_b]$ at $1/3$. For $u \in [u_a, \min(u_b, 1/3)]$,
+$P_1 \in [x^{2\delta}, x^{1/3+\delta}]$, so Pascadi's upper-bound
+factorization~\cite[Proposition~5.2]{Pascadi2025} and convolution
+estimate~\cite[Proposition~4.4]{Pascadi2025} apply to every Iwaniec box of
+$\widetilde{\lambda}_d^+$ on $\cD^+(x^{3/5-\eps})$, giving level $3/5 - \eps$.
+For $u \in [1/3, u_b] \subset [1/3, 3/8]$, Lemma~\ref{lem:q3-eq-1}(b) gives
+double well-factorable level
+$\bvartheta_{\mathrm{tw}}^{(Q_3=1)}(u) - 17\eps = (2+3u)/5 - 17\eps \ge 3/5 - 17\eps$.
+In both ranges, sifting up to $z_* = N^{1/5}$ ($s \ge 3$) gives constant at
+most $e^{-\gamma} F_1(3)/(1/5) = 10/3$.
 
-For~(a), Lemma~\ref{lem:type2-transfer}(a) yields level of distribution
-$\bvartheta = 3/5 - \eps$ for $\widetilde{\lambda}_d^+$ applied to $\alpha * \beta$.
-Sifting $\cB_{[u_a, u_b]}$ up to $z = N^{1/5}$
-($s = 3$, where $F_1(3) = \frac{2}{3} e^\gamma$) gives main term
-$e^{-\gamma} F_1(3)/(1/5) = 10/3$ times $\Pi_{2h}(N)\int_{u_a}^{u_b} \omega(1/u - 1) u^{-2}\,du$.
-
-For~(b), on every dyadic block $x \in [N(\log N)^{-10}, N]$ we have
-$|a| = N \le x (\log N)^{10} < x^{1+\eps}$, so
-Lemma~\ref{lem:type2-transfer}(b) applies uniformly in $a = N$ to $\alpha * \beta$
-with any well-factorable weights $\widetilde{\lambda}_d^\pm$ at the levels
-$\bvartheta_{\mathrm{GB}}(t_1)$ and $\bvartheta_{\mathrm{GB}}(t_1, t_2, t_3)$.
-Applying one Buchstab step to $\cB := \cB_{[u_a, u_b]}$ with $z_0 = N^{0.10}$
-and $z_1 = N^{0.1953}$:
-\[
-  \#\bigl\{\, q \in \cB \text{ prime} \,\bigr\}
-  \;\le\; S(\cB, z_1) + O(N^{1/2})
-  \;=\; S(\cB, z_0) - \sum_{z_0 \le q < z_1} S(\cB_q, q) + O(N^{1/2}).
-\]
-For $S(\cB, z_0)$ we apply $\widetilde{\lambda}_d^+$ on $\cD^+(D_0)$ with
-$\gpf(d) \le N^{0.10}$: moduli with $\omega(d) \le 2$ satisfy
-$d \le N^{0.20} \ll N^{1/2}$ and are handled uniformly in $N$ by the
-Bombieri--Vinogradov theorem for Type~II convolutions~\cite[Theorem~17.4]{OperaDeCribro},
-while moduli with $\omega(d) \ge 3$ are valid at level
-$\bvartheta_0 = \inf_{0 \le t_3 \le t_2 \le t_1 \le 0.10} \bvartheta_{\mathrm{GB}}(t_1,t_2,t_3) - \eps$.
-For $S(\cB_q, q)$ ($q = N^t$, $t \in [0.10, 0.1953]$) we apply the lower-bound
-weights $\widetilde{\lambda}_c^-$ on $\cD^-(D/q)$ with $\gpf(c) < q$; whenever
-$3t \le \bvartheta_{\mathrm{GB}}(t)$ (which coincides with the positivity range
-$(\bvartheta_{\mathrm{GB}}(t) - t)/t \ge 2$ of $f_1$), the composite modulus
-$d = qc$ lies in $\cD^+(D) \subset \cD^{\mathrm{well}}(D)$ (odd indices $m \ge 3$
-inherit the even-$(m-1)$ conditions of $\cD^-(D/q)$, and $m = 1$ is $q^3 \le D$).
-Thus we obtain~\eqref{eq:sw-gb} with any upper bound on
+In~(c), every dyadic block satisfies $|a_0| = N \le x(\log N)^{10} < x^{1+\eps}$
+and $P_1 \in [x^\delta, x^{1/3-\delta/2}]$, so Lichtman's
+factorization~\cite[Proposition~6.1]{Lichtman2023} (together with
+Lemma~\ref{lem:degenerate}) and dispersion
+estimate~\cite[Proposition~5.2]{Lichtman2023} apply uniformly in $a_0 = N$ to
+$\alpha * \beta$ at levels $\bvartheta_{\mathrm{GB}}(t_1)$ and
+$\bvartheta_{\mathrm{GB}}(t_1,t_2,t_3)$. Applying one Buchstab step
+$S(\cB, N^{0.1953}) = S(\cB, N^{0.10}) - \sum_{N^{0.10} \le r < N^{0.1953}} S(\cB_r, r)$
+(with $\omega(d) \le 2$ in $S(\cB, N^{0.10})$ handled by Bombieri--Vinogradov
+for Type~II convolutions~\cite[Theorem~17.4]{OperaDeCribro}, and $d = rc \in \cD^+(D)$
+in $S(\cB_r, r)$ whenever $3t \le \bvartheta_{\mathrm{GB}}(t)$) yields
 \[
   C_{\mathrm{sw}}^{\mathrm{GB}}
   \;:=\; e^{-\gamma}\left[
     \frac{F_1(\bvartheta_0 / 0.10)}{0.10}
     \;-\; \int_{0.10}^{0.1953}
       \frac{f_1\bigl((\bvartheta_{\mathrm{GB}}(t) - t)/t\bigr)}{t^2}\,dt
-  \right].
+  \right],
 \]
-Continuum box bounds over the $40^3$ simplex $[0,0.10]^3$ verify
-$\bvartheta_0 \ge 0.570469$, which yields
-\[
-  \frac{e^{-\gamma}\,F_1(\bvartheta_0 / 0.10)}{0.10} \;\le\; 5.616091,
-  \qquad
-  e^{-\gamma} \int_{0.10}^{0.1953}
-    \frac{f_1\bigl((\bvartheta_{\mathrm{GB}}(t) - t)/t\bigr)}{t^2}\,dt
-  \;\ge\; 2.174066,
-\]
-and hence $C_{\mathrm{sw}}^{\mathrm{GB}} \le 3.442024 < 3.4421$ (absorbing the
-$\eps, \eta \to 0^+$ perturbation by continuity).
+where $\bvartheta_0 := \inf_{0 \le t_3 \le t_2 \le t_1 \le 0.10} \bvartheta_{\mathrm{GB}}(t_1,t_2,t_3)$.
+Continuum box bounds over $[0, 0.10]^3$ verify $\bvartheta_0 \ge 0.570469$,
+giving $e^{-\gamma} F_1(\bvartheta_0/0.10)/0.10 \le 5.616091$ and subtracting at
+least $2.174066$, hence $C_{\mathrm{sw}}^{\mathrm{GB}} \le 3.442024 < 3.4421$
+(absorbing $\eps, \eta \to 0^+$ by continuity).
 \end{proof}
-
-% ============================================================================
-\section{Continuum Certification and Proofs of Theorems~\ref{thm:goldbach} and~\ref{thm:twin}}\label{sec:cert}
-% ============================================================================
 
 Combining~\eqref{eq:buchstab-1}--\eqref{eq:buchstab-3} with
 Theorems~\ref{thm:lichtman-input}--\ref{thm:pascadi-input} and
-Lemmas~\ref{lem:degenerate}, \ref{lem:support}--\ref{lem:switching}, we obtain
-an explicit asymptotic lower bound
-\begin{equation}\label{eq:master-ineq}
-  S(\cA, N^\varpi) \;\ge\; \bigl(L_0(u_0) - U(u_0, \varpi) - o(1)\bigr)\,\Pi_a(N),
-\end{equation}
-where
+Lemmas~\ref{lem:degenerate}--\ref{lem:switching} (noting that for primes $p$,
+$\sum_{N^{u_a} \le q < N^{u_b}} S(\cA_q, q) \le S(\cB_{[u_a, u_b]}^{(a_0)}, z_*)$
+as $p \ge N^{u_a} \ge z_*$ outside $O(N^{u_a})$ primes) yields
+$S(\cA, N^\varpi) \ge (L_0(u_0) - U(u_0, \varpi) - o(1))\,\Pi_{a_0}(N)$, where
 \begin{align*}
   L_0(u_0) &:= e^{-\gamma} u_0^{-1} f_1(\bvartheta_0 / u_0),
   & \bvartheta_0 &:= \inf_{0 \le t_3 \le t_2 \le t_1 \le u_0} \bvartheta(t_1, t_2, t_3),\\
@@ -894,96 +1018,45 @@ where
   & \mathcal{U}(u) &:= \min\!\left(\mathcal{U}_{\mathrm{unsw}}(u),\;
     C_{\mathrm{sw}}\,\frac{\omega(1/u - 1)}{u^2}\right).
 \end{align*}
-Here $\mathcal{U}_{\mathrm{unsw}}(u)$ is the minimum of the 1-step, 2-step, and
-3-step Buchstab upper bounds on $S(\cA_{p_1}, p_1)$ permitted by
-Lemma~\ref{lem:support}: for $u \in (\mu, u_{\max}]$ we use the 1-step bound
-$e^{-\gamma} u^{-2} F_1((\bvartheta(u) - u)/u)$, while for $u \in [u_0, \mu]$
-and any $v_0 \in (0, u)$ with $u + v_0 < 0.49$ we may use
+For $u \in [u_0, \mu]$ and $v_0 \in (0, u)$ with $u + v_0 < 0.49$,
+$\mathcal{U}_{\mathrm{unsw}}(u)$ takes the minimum of the 1-step bound
+$e^{-\gamma} u^{-2} F_1((\bvartheta(u) - u)/u)$ and the 2-/3-step bound
 \[
   \frac{1}{u}\left[
     \frac{e^{-\gamma}\,F_1((\bvartheta_{v_0}(u) - u)/v_0)}{v_0}
     \;-\; \int_{v_0}^{u} \mathcal{L}_2(u, v)\,dv
   \right],
-  \qquad \bvartheta_{v_0}(u) := \inf_{0 \le t_3 \le t_2 \le v_0} \bvartheta(u, t_2, t_3),
 \]
-where $\mathcal{L}_2(u, v) \ge 0$ is the maximum of the direct 2-step lower
-bound $e^{-\gamma} v^{-2} f_1((\bvartheta_2(u,v) - u - v)/v)$ (on
-$u + 3v \le \bvartheta_2(u,v) := \inf_{0 \le t_3 \le v} \bvartheta(u, v, t_3)$)
-and the 3-step lower bound (over any $w_0 \in (0, v)$ satisfying
-$u + 3v \le \inf_{0 \le t_3 \le w_0} \bvartheta(u, v, t_3)$ and $u + 3v \le \bvartheta(u, v, w)$
-for $w \in [w_0, v]$):
+where $\mathcal{L}_2(u, v) \ge 0$ is the maximum of the direct lower bound
+$e^{-\gamma} v^{-2} f_1((\bvartheta_2(u,v) - u - v)/v)$ (on
+$u + 3v \le \bvartheta_2(u,v)$) and the 3-step lower bound
 \[
   \frac{e^{-\gamma}}{v}\left[
     \frac{f_1((\bvartheta_{w_0}(u,v) - u - v)/w_0)}{w_0}
     \;-\; \int_{w_0}^{v} \frac{F_1((\bvartheta(u,v,w) - u - v - w)/w)}{w^2}\,dw
-  \right].
+  \right]
 \]
-By continuity of $F_1$ and $f_1$, if the limiting quantity
-$L_0(u_0) - U(u_0, \varpi)$ is strictly positive, then it remains strictly
-positive after shifting all levels $\bvartheta$ by $-\eps$ and shrinking
-Iwaniec's discretization parameters $\upsilon, \eta \to 0^+$ for sufficiently
-small $\eps, \upsilon, \eta > 0$.
+(on $u + 3v \le \bvartheta_{w_0}(u,v)$ and $u + 3v \le \bvartheta(u,v,w)$).
 
-\subsection{Continuum box-bound certification procedure}
-Rather than relying on point sampling or heuristic quadrature,
-\texttt{scripts/certify\_all\_exponents.py} verifies $L_0(u_0) - U(u_0, \varpi) > 0$
-using analytically valid continuum box bounds across $[0, \mu]^3$, evaluated in
-IEEE-754 \texttt{float64} arithmetic with explicit conservative relative safety
-factors $(1 \pm 10^{-11})$ per elementary operation (hardware directed-rounding
-modes are not invoked; the resulting margins $\ge 3.6 \times 10^{-3}$ exceed
-\texttt{float64} rounding error by more than ten orders of magnitude):
-\begin{enumerate}
-\item \emph{Sieve functions $F_1, f_1$.} Using
-$e^\gamma \in [1.78107241798,\, 1.78107241800]$, the exact closed
-forms~\eqref{eq:Ff-def} on $(0, 4]$, and the monotonicity of $F_1$ (decreasing)
-and $f_1$ (increasing) in the delay-integral identities
-$s F_1(s) = 2e^\gamma + \int_2^{s-1} f_1(t)\,dt$ ($s > 3$) and
-$s f_1(s) = 2e^\gamma\log 3 + \int_3^{s-1} F_1(t)\,dt$ ($s > 4$), we construct
-monotone bracket tables $[F_{\mathrm{lo}}(s), F_{\mathrm{hi}}(s)]$ and
-$[f_{\mathrm{lo}}(s), f_{\mathrm{hi}}(s)]$ on $[0, 10]$ at step $\Delta s = 2\times 10^{-4}$
-(with $(1 \pm 10^{-11})$ safety factors on each step).
-\item \emph{Continuum box lower bounds for $\bvartheta(t_1, t_2, t_3)$.} Partition
-$[0, \mu]$ into $N_{\mathrm{grid}}$ equal subintervals $I_i = [a_1, b_1]$. Every
-argument inside~\eqref{eq:theta-gb-3} and~\eqref{eq:theta-tw-3} is affine in
-$(t_1, t_2, t_3)$, so its exact minimum and maximum over any 3D box
-$B = [a_1, b_1] \times [a_2, b_2] \times [a_3, b_3]$ are attained at explicit
-corners. Each thresholded term $\psi(A, L) = A\cdot\one_{A \ge L}$ is
-rigorously lower-bounded on $B$ by $(\min_B A)\cdot \one_{\min_B A \ge \max_B L}$.
-Subdividing active boxes $2 \times 2 \times 2$ (discarding subboxes disjoint
-from the simplex $t_3 \le t_2 \le t_1$) yields provable lower bounds
-$\bvartheta_{\mathrm{lo}}(I_i, I_j, I_k)$ valid at \emph{every} real point
-$(t_1, t_2, t_3) \in (I_i \times I_j \times I_k) \cap \{t_3 \le t_2 \le t_1\}$.
-\item \emph{Exact box integration and strict $\cD^-(D)$ check.} Every box in
-depths~2 and~3 is used only if $b_1 + 3 b_2 \le \bvartheta_{\mathrm{lo}}$,
-guaranteeing Lemma~\ref{lem:support}(iii)--(iv) pointwise across the box.
-Integrating $\int_{a}^{b} du/u = \log(b/a)$,
-$\int_{a}^{b} du/u^2 = a^{-1} - b^{-1}$, and
-\[
-  \int_a^b \frac{F_1((\bvartheta_{\mathrm{lo}} - u)/u)}{e^\gamma u^2}\,du
-  \;=\; \frac{2}{\bvartheta_{\mathrm{lo}}}\log\!\left(\frac{b(\bvartheta_{\mathrm{lo}}-a)}{a(\bvartheta_{\mathrm{lo}}-b)}\right)
-  \qquad \text{whenever } \frac{\bvartheta_{\mathrm{lo}} - a}{a} \le 3,
-\]
-eliminates Riemann-endpoint bloat while keeping every bound conservative.
-On the switching range $[u_a, u_b] \subset [1/4, 1/3]$,
-since $u \mapsto 1 + \log(1/u - 2)$ is positive and decreasing,~\eqref{eq:omega-closed}
-gives the conservative upper bound
-\[
-  \int_{u_a}^{u_b} \frac{\omega(1/u - 1)}{u^2}\,du
-  \;\le\; \bigl(1 + \log(1/u_a - 2)\bigr)\,
-          \log\!\left(\frac{u_b(1 - u_a)}{u_a(1 - u_b)}\right).
-\]
-\end{enumerate}
-
-Table~\ref{tab:cert} displays the resulting certified ledger from
-\texttt{scripts/certify\_all\_exponents.py}.
+The standalone script \texttt{scripts/certify\_all\_exponents.py} verifies
+$L_0(u_0) - U(u_0, \varpi) > 0$ using monotone bracket tables
+$[F_{\mathrm{lo}}, F_{\mathrm{hi}}]$, $[f_{\mathrm{lo}}, f_{\mathrm{hi}}]$
+($\Delta s = 2\times 10^{-4}$), corner-exact continuum lower bounds on every 3D
+box $I_i \times I_j \times I_k$ (subdivided $2 \times 2 \times 2$ in the active
+region), exact box integrals for $du/u$, $du/u^2$, and $2/(u(\bvartheta - u))$,
+and strict checks $b_1 + 3b_2 \le \bvartheta_{\mathrm{lo}}$, evaluated in
+IEEE-754 \texttt{float64} with relative safety factors $(1 \pm 10^{-11})$
+(margins $\ge 3.6 \times 10^{-3}$ exceed rounding error by $> 10^{10}$, and by
+continuity of $F_1, f_1$ remain strictly positive for small $\eps, \upsilon, \eta > 0$).
+Table~\ref{tab:cert} records the resulting ledger.
 
 \begin{table}[ht]
 \centering
 \footnotesize
 \setlength{\tabcolsep}{4pt}
-\caption{Continuum box-bound certification ledger. Each margin
-$L_{0,\mathrm{lo}} - U_{\mathrm{hi}}(\varpi)$ is a conservative lower bound on
-the leading constant of $S(\cA, N^\varpi)/\Pi_a(N)$.}\label{tab:cert}
+\caption{Continuum box-bound certification ledger for Theorem~\ref{thm:primes}.
+Each margin $L_{0,\mathrm{lo}} - U_{\mathrm{hi}}(\varpi)$ bounds the leading
+constant of $S(\cA, N^\varpi)/\Pi_{a_0}(N)$ from below.}\label{tab:cert}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
 Problem & Grid & Depth & $L_{0,\mathrm{lo}}$ & Target $\varpi$ & $U_{\mathrm{hi}}(\varpi)$ & Margin & Max $\varpi$ ($1/\varpi$) \\
@@ -999,253 +1072,420 @@ Fixed shift & $N_{\mathrm{grid}}=220$ & 1-step & $6.958851$ & $0.3031$ & $7.0473
 \end{tabular}
 \end{table}
 
-\begin{proof}[Proof of Theorems~\ref{thm:goldbach} and~\ref{thm:twin}]
-For Theorem~\ref{thm:goldbach}, Table~\ref{tab:cert} certifies
-$L_{0,\mathrm{lo}} - U_{\mathrm{hi}}(0.2810) \ge 0.004490 > 0.004$. Removing
-from $S(\cA^{\mathrm{GB}}, N^{0.2810})$ the at most $\pi(N^{0.2810}) = o(\Pi_N(N))$
-primes $p \le N^{0.2810}$, as well as the at most $N^{1-0.2810} = o(\Pi_N(N))$
-elements divisible by $N^{0.2810}$ when $N^{0.2810}$ happens to be prime,
-establishes~\eqref{eq:thm-gb-rough} for all sufficiently large even $N$.
-Applying Proposition~\ref{prop:reduction}(a) with $\varpi = 0.2810$ yields
-$J(k) \ll k^{1/0.2810} \ll k^{3.56}$, proving~\eqref{eq:thm-gb-J}.
+\begin{proof}[Proof of Theorem~\ref{thm:primes}]
+Table~\ref{tab:cert} verifies margins $+0.004490 > 0.004$ at $\varpi = 0.2810$
+(Goldbach) and $+0.003684 > 0.003$ at $\varpi = 0.3031$ (fixed shift). Removing
+primes $p \le N^\varpi$ and any elements divisible by $N^\varpi$ when prime
+(each $o(\Pi_{a_0}(N))$) yields~\eqref{eq:thm-gb-rough} and~\eqref{eq:thm-tw-rough},
+and Proposition~\ref{prop:reduction} with $\ell = 0$ gives $J(k) \ll k^{3.56}$
+and $J^{(2h)}(k) \ll_h k^{3.30}$.
+\end{proof}
 
-For Theorem~\ref{thm:twin}, Table~\ref{tab:cert} certifies
-$L_{0,\mathrm{lo}} - U_{\mathrm{hi}}(0.3031) \ge 0.003684 > 0.003$. Removing
-primes $p \le N^{0.3031}$ and any elements divisible by $N^{0.3031}$
-gives~\eqref{eq:thm-tw-rough}, and applying Proposition~\ref{prop:reduction}(b)
-with $\varpi = 0.3031$ and $\ell = 0$ yields
-$J^{(2h)}(k) \ll_h k^{1/0.3031} \ll_h k^{3.30}$, proving~\eqref{eq:thm-tw-J}.
+% ============================================================================
+\section{The Full Rough Set \texorpdfstring{$\cM^*(\varpi)$}{M*(varpi)} and Proof of Theorem~\ref{thm:rough-union}}\label{sec:rough-union}
+% ============================================================================
+
+Fix $\varpi \in (1/4, 0.35)$ and a switching threshold $u_{\mathrm{sw}} \in (1/6, \varpi)$.
+Define the full rough integer set
+\[
+  \cM^*(\varpi) \;:=\; \begin{cases}
+    \{2 \le n < N : \lpf(n) \ge N^\varpi\} & \text{(Goldbach, } a_0 = N \text{ even)},\\
+    \{2 \le n \le N : \lpf(n) \ge N^\varpi\} & \text{(fixed shift, } a_0 = -2h,\; h \in \N),
+  \end{cases}
+\]
+and its shifted image $\cA^*(\varpi) := \{|a_0 - n| : n \in \cM^*(\varpi)\}$
+(so $|a_0 - n| = N - n$ for Goldbach and $|a_0 - n| = n + 2h$ for fixed shift).
+
+\subsection{Exact unified switching identity and disjoint decomposition}
+Applying one Buchstab step from $N^{u_{\mathrm{sw}}}$ to $N^\varpi$ gives the
+exact finite-set identity
+\begin{equation}\label{eq:union-buchstab}
+  S\bigl(\cA^*(\varpi),\, N^\varpi\bigr)
+  \;=\; S\bigl(\cA^*(\varpi),\, N^{u_{\mathrm{sw}}}\bigr)
+  \;-\; \sum_{N^{u_{\mathrm{sw}}} \le q < N^\varpi}
+        S\bigl(\cA^*(\varpi)_q,\, q\bigr).
+\end{equation}
+An element $n \in \cM^*(\varpi)$ is counted in $S(\cA^*(\varpi)_q, q)$ if and
+only if $|a_0 - n| = q m$ with $q = \lpf(|a_0 - n|) \in [N^{u_{\mathrm{sw}}}, N^\varpi)$,
+$\lpf(m) \ge q$, and $\lpf(n) = \lpf(|a_0 - q m|) \ge N^\varpi$. Every pair
+$(q, m)$ yields a unique $n$ (since $q = \lpf(q m)$ is uniquely determined by
+$q m$). Passing to any sifting limit $z_* \le N^{u_{\mathrm{sw}}} < N^\varpi$
+and discarding $q m < N(\log N)^{-10}$ (cost $O(N(\log N)^{-10}) = o(\Pi_{a_0}(N))$),
+monotonicity gives
+\begin{equation}\label{eq:union-sw-ub}
+  \sum_{N^{u_{\mathrm{sw}}} \le q < N^\varpi} S\bigl(\cA^*(\varpi)_q,\, q\bigr)
+  \;\le\; S\bigl(\cB_{[u_{\mathrm{sw}},\, \varpi]}^{(a_0)},\, z_*\bigr)
+          \;+\; o\bigl(\Pi_{a_0}(N)\bigr).
+\end{equation}
+(In the Goldbach case, any prime $q \in [N^{u_{\mathrm{sw}}}, N^\varpi)$
+dividing $N$ contributes zero to~\eqref{eq:union-buchstab}, because
+$q \mid (N - n) \iff q \mid n$, contradicting $\lpf(n) \ge N^\varpi > q$.)
+Because $z_* \le N^{u_{\mathrm{sw}}} \le q$, Lemma~\ref{lem:switching} applies
+directly to~\eqref{eq:union-sw-ub} with no coprimality correction and no loss
+in the switching constant (as $F_1(s) = 2e^\gamma/s$ is exact throughout
+$s \in [1, 3]$).
+
+Meanwhile, classifying every $n \in \cM^*(\varpi)$ by its unique least prime
+factor yields the exact disjoint partition
+\[
+  \cM^*(\varpi) \;=\; \bigl\{\, p \in [N^\varpi, N] \,\bigr\}
+  \;\sqcup\; \bigsqcup_{N^\varpi \le p_1 \le N^{1/2}}
+  \bigl\{\, p_1 m \le N \;:\; \lpf(m) \ge p_1 \,\bigr\}
+\]
+(with $p, p_1 m < N$ in Goldbach). Hence
+\begin{equation}\label{eq:union-split}
+  S\bigl(\cA^*(\varpi),\, N^{u_{\mathrm{sw}}}\bigr)
+  \;=\; S\bigl(\cA,\, N^{u_{\mathrm{sw}}}\bigr)
+        \;+\; S\bigl(\cA_{\mathrm{comp}}^*(\varpi),\, N^{u_{\mathrm{sw}}}\bigr)
+        \;-\; O(N^\varpi),
+\end{equation}
+where $\cA$ is the prime sequence of Section~\ref{sec:sieve} and
+$\cA_{\mathrm{comp}}^*(\varpi) := \{|a_0 - p_1 m| : N^\varpi \le p_1 \le N^{1/2},\, \lpf(m) \ge p_1,\, p_1 m \le N\}$.
+
+\subsection{Composite-slice lower bound via Lemma~\ref{lem:q3-eq-1}}
+Partition $[\varpi, 1/2]$ into $K$ fixed subintervals
+$[\sigma_r, \sigma_{r+1}]$ ($r = 0, \dots, K-1$) with $\sigma_0 = \varpi$,
+$\sigma_K = 1/2$, and one boundary node at $0.495$. For each slice
+$\cM_r := \{p_1 m \le N : N^{\sigma_r} \le p_1 < N^{\sigma_{r+1}},\, \lpf(m) \ge p_1,\, p_1 m \ge N(\log N)^{-10}\}$,
+we have by Buchstab's asymptotic
+\[
+  \#\cM_r \;=\; \frac{N}{\log N}\left(\int_{\sigma_r}^{\sigma_{r+1}}
+  \frac{\omega(1/\sigma - 1)}{\sigma^2}\,d\sigma + o(1)\right).
+\]
+Splitting $N(\log N)^{-10} \le p_1 m \le N$ into $O(\log\log N)$ dyadic blocks
+$x < p_1 m \le 2x$ and applying fine dissection~\cite[Lemma~4.2]{Lichtman2023}
+decouples $p_1 \in \cI_1 = (P_1, P_1(1+(\log N)^{-C})]$ and
+$m \in \cI_2 = (M_1, M_1(1+(\log N)^{-C})]$ with $\lpf(m) \ge P_1$ at total
+boundary cost $o(\Pi_{a_0}(N))$. Every $p_1 m$ has
+$\lpf(p_1 m) = p_1 \ge N^\varpi > N^{u_{\mathrm{sw}}}$, so $\gcd(p_1 m, d) = 1$
+identically for all $d \mid P(N^{u_{\mathrm{sw}}})$, giving the same local
+sifting product $V_{a_0}(N^{u_{\mathrm{sw}}})$ in~\eqref{eq:mertens}. On every
+decoupled box in $[\sigma_r, \sigma_{r+1}] \subset [\varpi, 0.495]$, the
+exponent $\sigma := \log P_1 / \log x$ lies in $[\sigma_r, \sigma_{r+1} + o(1)]$,
+so Lemma~\ref{lem:q3-eq-1} furnishes double well-factorable level
+$\bvartheta_r := \min_{\sigma \in [\sigma_r, \sigma_{r+1}]} \bvartheta^{(Q_3=1)}(\sigma) - 18\eps$
+(evaluated exactly at the endpoints $\sigma_r, \sigma_{r+1}$ by concavity
+of~\eqref{eq:theta-q3-1}); on the final strip $[0.495, 1/2]$, Bombieri--Vinogradov
+for Type~II convolutions~\cite[Theorem~17.4]{OperaDeCribro} furnishes level
+$\bvartheta_r = 1/2 - \eps$. Applying Iwaniec's well-factorable linear
+lower-bound sieve~\cite{Iwaniec1980} at sifting limit $N^{u_{\mathrm{sw}}}$ on
+each slice and summing over $r = 0, \dots, K-1$ gives
+\begin{equation}\label{eq:Lcomp-def}
+  \frac{S(\cA_{\mathrm{comp}}^*(\varpi),\, N^{u_{\mathrm{sw}}})}{\Pi_{a_0}(N)}
+  \;\ge\; \sum_{r=0}^{K-1} \frac{e^{-\gamma}\,f_1(\bvartheta_r / u_{\mathrm{sw}})}{u_{\mathrm{sw}}}
+          \int_{\sigma_r}^{\sigma_{r+1}} \frac{\omega(1/\sigma - 1)}{\sigma^2}\,d\sigma
+          \;-\; o(1).
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:rough-union}}
+\begin{proof}[Proof of Theorem~\ref{thm:rough-union}(a) (Pure Bombieri--Vinogradov)]
+Set $\varpi := \varpi_{\mathrm{BV}} = 0.2820$, $u_{\mathrm{sw}} := 0.1740$, and
+$z_* := N^{1/6} < N^{u_{\mathrm{sw}}}$. Using only the Bombieri--Vinogradov
+theorem ($\bvartheta = 1/2 - \eps$) for primes and for every composite slice
+$\cM_r$ gives $s_0 = (1/2 - \eps)/u_{\mathrm{sw}} \in (2.87, 2.88) \subset (2, 4)$,
+where $e^{-\gamma} f_1(s_0)/u_{\mathrm{sw}} = 4\log(\frac{1}{2 u_{\mathrm{sw}}} - 1) - o(1)$.
+Summing the prime mass $1$ and composite mass
+$\int_{\varpi}^{1/2} \omega(1/\sigma - 1)\sigma^{-2}\,d\sigma = \omega(1/\varpi)/\varpi - 1$
+in~\eqref{eq:union-split}, and subtracting Lemma~\ref{lem:switching}(a) via
+~\eqref{eq:Bu-size} and~\eqref{eq:union-sw-ub}, we obtain
+\[
+  \frac{S(\cA^*(\varpi), N^\varpi)}{\Pi_{a_0}(N)}
+  \;\ge\; 4\,\frac{\omega(1/\varpi)}{\varpi}\log\!\left(\frac{1}{2u_{\mathrm{sw}}} - 1\right)
+          - 4\left(\frac{\omega(1/u_{\mathrm{sw}})}{u_{\mathrm{sw}}} - \frac{\omega(1/\varpi)}{\varpi}\right)
+          - o(1).
+\]
+Positivity of the leading constant is equivalent to the one-line inequality
+\begin{equation}\label{eq:bv-1line}
+  \frac{\omega(1/\varpi)}{\varpi}\left(1 + \log\!\left(\frac{1}{2u_{\mathrm{sw}}} - 1\right)\right)
+  \;>\; \frac{\omega(1/u_{\mathrm{sw}})}{u_{\mathrm{sw}}}.
+\end{equation}
+Using the certified monotone brackets for Buchstab's $\omega(t)$ in
+\texttt{scripts/certify\_rough\_union.py} (derived from exact closed forms on
+$[1, 3]$ and the monotonicity of $(t\,\omega(t))' = \omega(t-1) \ge 0$ on
+$[3, 7]$), at $\varpi = 0.2820$ and $u_{\mathrm{sw}} = 0.1740$ the left-hand
+side of~\eqref{eq:bv-1line} is at least $3.237311$ while the right-hand side is
+at most $3.227018$, giving leading constant at least
+$4(3.237311 - 3.227018) = 0.041171 > 0.04$. Removing at most $O(N^{1-\varpi})$
+integers divisible by $N^\varpi$ when prime yields~\eqref{eq:thm-bv-rough}.
+
+For the Goldbach colliding-prime condition~(ii) of
+Proposition~\ref{prop:reduction}(a), any prime $q \mid N$ with $q > N^\varpi$
+divides at most $N/q < N^{1-\varpi}$ elements $n \in \cM^*(\varpi)$ (so
+$\delta_0 = \varpi$). Applying Proposition~\ref{prop:reduction} with $\ell = 0$
+yields $J(k) \ll k^{3.55}$ and $J^{(2h)}(k) \ll_h k^{3.55}$ (since
+$1/0.2820 = 3.54609\dots < 3.55$).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:rough-union}(b) and~(c)]
+Combine~\eqref{eq:union-buchstab}, \eqref{eq:union-sw-ub}, \eqref{eq:union-split},
+and~\eqref{eq:Lcomp-def} with the continuum-certified three-step prime lower
+bound $L_p(u_{\mathrm{sw}}) \le S(\cA, N^{u_{\mathrm{sw}}})/\Pi_{a_0}(N) + o(1)$
+from Section~\ref{sec:sieve} and the switching upper bound
+$\mathrm{SW}(u_{\mathrm{sw}}, \varpi) := C_{\mathrm{sw}}\int_{u_{\mathrm{sw}}}^{\varpi} \omega(1/u - 1)u^{-2}\,du$
+from Lemma~\ref{lem:switching}(b)--(c). The standalone script
+\texttt{scripts/certify\_rough\_union.py} verifies
+$L_p(u_{\mathrm{sw}}) + L_{\mathrm{comp}}(\varpi, u_{\mathrm{sw}}) - \mathrm{SW}(u_{\mathrm{sw}}, \varpi) > 0.03$
+using $K = 800$ continuum boxes for both $L_{\mathrm{comp}}$ and $\mathrm{SW}$,
+monotone brackets $[\omega_{\mathrm{lo}}, \omega_{\mathrm{hi}}]$
+($\Delta t = 2\times 10^{-4}$), and the exact three-step prime grids of
+Table~\ref{tab:cert} ($N_{\mathrm{grid}} = 180$ for Goldbach, $N_{\mathrm{grid}} = 220$
+for fixed shift, $2\times 2\times 2$ refinement in the active region), evaluated
+in IEEE-754 \texttt{float64} with relative safety factors $(1 \pm 10^{-11})$.
+Table~\ref{tab:cert-union} displays the certified ledger.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Continuum box-bound certification ledger for Theorem~\ref{thm:rough-union}.
+Each margin bounds $S(\cA^*(\varpi), N^\varpi)/\Pi_{a_0}(N)$ from below.}\label{tab:cert-union}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Case & $z_*$ & $u_{\mathrm{sw}}$ & Target $\varpi$ & $L_{p,\mathrm{lo}}$ & $L_{\mathrm{comp},\mathrm{lo}}$ & $\mathrm{SW}_{\mathrm{hi}}$ & Margin ($1/\varpi$) \\
+\midrule
+(a) Pure BV ($\bvartheta = 1/2$) & $1/6$ & $0.174000$ & $0.2820$ & \multicolumn{2}{c}{$L_{\mathrm{tot},\mathrm{lo}} = 4.994391$} & $4.953220$ & $+0.041171$ ($3.5461$) \\
+(b) Goldbach ($C_{\mathrm{sw}} = 3.4421$) & $25/128$ & $0.203500$ & $\mathbf{0.3260}$ & $2.141165$ & $1.444683$ & $3.551232$ & $\mathbf{+0.034617}$ ($\mathbf{3.0675}$) \\
+(c) Fixed shift ($C_{\mathrm{sw}} = 10/3$) & $1/5$ & $0.206818$ & $\mathbf{0.3370}$ & $2.166530$ & $1.333517$ & $3.460677$ & $\mathbf{+0.039370}$ ($\mathbf{2.9674}$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In~(b), $u_{\mathrm{sw}} = 0.2035 > 25/128 = z_*$ and
+$\varpi_{\mathrm{GB}}^* = 0.3260 < 1/3 - 0.007$, so
+Lemma~\ref{lem:switching}(c) applies across $[u_{\mathrm{sw}}, \varpi_{\mathrm{GB}}^*]$;
+the certified margin $+0.034617 > 0.03$ yields~\eqref{eq:thm-union-gb}.
+Colliding primes $q \mid N$ ($q > N^{\varpi_{\mathrm{GB}}^*}$) divide at most
+$N/q < N^{1 - 0.3260}$ elements of $\cM^*(\varpi_{\mathrm{GB}}^*)$, so
+Proposition~\ref{prop:reduction}(a) with $\ell = 0$ and $\delta_0 = 0.3260$
+establishes $J(k) \ll k^{3.07}$.
+
+In~(c), $u_{\mathrm{sw}} = 182/880 = 0.206818\dots > 1/5 = z_*$ and
+$\varpi_{\mathrm{tw}}^* = 0.3370 \in (1/3, 3/8)$, so
+Lemma~\ref{lem:switching}(b) applies across $[u_{\mathrm{sw}}, \varpi_{\mathrm{tw}}^*]$;
+the certified margin $+0.039370 > 0.03$ yields~\eqref{eq:thm-union-tw}. Since
+$3\varpi_{\mathrm{tw}}^* = 1.011 > 1$, every surviving $n \le N$ satisfies
+$(N^{\varpi_{\mathrm{tw}}^*})^3 > N + 2h$ for large $N$, forcing
+$\Omega(n) \le 2$ and $\Omega(n + 2h) \le 2$ (both $n, n + 2h \in P_2$).
+Finally, Proposition~\ref{prop:reduction}(b) with $\ell = 0$ establishes
+$J^{(2h)}(k) \ll_h k^{2.97}$.
 \end{proof}
 
 % ============================================================================
 \section{Factorability-Free 3D Prime-Volume Sieving (Proof of Theorem~\ref{thm:3d})}\label{sec:3d}
 % ============================================================================
 
-We now prove Theorem~\ref{thm:3d} without any well-factorable sieve weights.
-Fix $h \in \N$, set $x := N/8$, and consider the triple prime
-product set
-\[
-  \cC \;:=\; \bigl\{\, m + 2h \;:\; m = p_1 p_2 p_3,\;
-  p_1 \sim x^a,\; p_2 \sim x^b,\; p_3 \sim x^c \,\bigr\}
-\]
-with $a, b, c > 0$ and $a + b + c = 1$. Since $8 x = N$, every $m = p_1 p_2 p_3$
-satisfies $m \le N$ and $\lpf(m) > x^{\min(a,b,c)}$. Moreover, by the prime
-number theorem,
-\[
-  |\cC| \;=\; \bigl(\pi(2 x^a) - \pi(x^a)\bigr)
-              \bigl(\pi(2 x^b) - \pi(x^b)\bigr)
-              \bigl(\pi(2 x^c) - \pi(x^c)\bigr)
-  \;\asymp\; \frac{N}{(\log N)^3}.
-\]
-
-\subsection{Exact rational optimization of Pascadi's triple convolution constraints}
-In~\cite[Proposition~6.3]{Pascadi2025} (refining Drappeau~\cite{Drappeau2015}),
-Pascadi proves that for any $1$-bounded sequences $(\alpha_m)_{m \sim M}$,
-$(\beta_n)_{n \sim N_0}$, $(\gamma_\ell)_{\ell \sim L}$ with $M N_0 L = x$,
-any fixed nonzero $a_1, a_2$ with $(a_1, a_2) = 1$, and $\theta = 7/32$,
-if $(M, N_0, L, R) = (x^a, x^b, x^c, x^\rho)$ satisfies the six inequalities
+Fix $h \in \N$, set $x := N/8$, and consider
+$\cC := \{m + 2h : m = p_1 p_2 p_3,\; p_1 \sim x^{u_1},\; p_2 \sim x^{u_2},\; p_3 \sim x^{u_3}\}$
+($u_1 + u_2 + u_3 = 1$), so $|\cC| \asymp N/(\log N)^3$.
+By Pascadi~\cite[Proposition~6.3]{Pascadi2025} (refining
+Drappeau~\cite{Drappeau2015}), for $1$-bounded sequences
+$(\alpha_m)_{m \sim M}$, $(\beta_n)_{n \sim N_0}$, $(\gamma_\ell)_{\ell \sim L}$
+with $M N_0 L = x$ and $\theta = 7/32$, if $(M, N_0, L, R) = (x^{u_1}, x^{u_2}, x^{u_3}, x^\rho)$
+satisfies
 \begin{equation}\label{eq:pascadi-69}
 \begin{gathered}
-  b \ge \eps, \qquad b + c \le \tfrac{2}{3} - 5\eps, \qquad c \le a - \eps,
-  \qquad a \le \rho \le b + c - \eps,\\
-  2b + 3c \le 1 - \eps + \rho, \qquad
-  (7 - 4\theta) b + (4 - \theta) c \le 2 - 2\theta - \eps + (2 + \theta)\rho,
+  u_2 \ge \eps, \qquad u_2 + u_3 \le \tfrac{2}{3} - 5\eps, \qquad u_3 \le u_1 - \eps,
+  \qquad u_1 \le \rho \le u_2 + u_3 - \eps,\\
+  2u_2 + 3u_3 \le 1 - \eps + \rho, \qquad
+  (7 - 4\theta) u_2 + (4 - \theta) u_3 \le 2 - 2\theta - \eps + (2 + \theta)\rho,
 \end{gathered}
 \end{equation}
-then there exists $\delta = \delta(\eps) > 0$ such that
+then for some $\delta = \delta(\eps) > 0$,
 \begin{equation}\label{eq:pascadi-prop63}
-  \sum_{\substack{r \sim R \\ (r, a_1 a_2) = 1}}
+  \sum_{\substack{r \sim R \\ (r, 2h) = 1}}
   \left|\sum_{\substack{m \sim M \\ n \sim N_0 \\ \ell \sim L}}
   \alpha_m \beta_n \gamma_\ell \left(
-    \one_{mn\ell \equiv a_1 \overline{a_2} \pmod r}
-    - \frac{\one_{(mn\ell, r)=1}}{\varphi(r)}\,\omega_\eps(mn\ell \overline{a_1} a_2; r)
+    \one_{mn\ell \equiv -2h \pmod r}
+    - \frac{\one_{(mn\ell, r)=1}}{\varphi(r)}\,\omega_\eps(-mn\ell \overline{2h}; r)
   \right)\right|
-  \;\ll_{\eps, a_1, a_2}\; x^{1-\delta},
+  \;\ll_{\eps, h}\; x^{1-\delta},
 \end{equation}
 where $\omega_\eps(k; r) := \sum_{\chi \text{ primitive},\, \operatorname{cond}(\chi) \le x^\eps,\, \operatorname{cond}(\chi) \mid r} \chi(k)$.
 
-To maximize the roughness threshold $\varpi = \min(b, c, \rho_{\max}/2)$ while
-requiring~\eqref{eq:pascadi-69} to hold for \emph{all} dyadic moduli
-$\rho \in [1/2, \rho_{\max}]$ simultaneously, we balance $b = c$ and
-$\rho_{\max} = b + c = 2b$. The binding constraint at the bottom endpoint
-$\rho = 1/2$ is the sixth inequality of~\eqref{eq:pascadi-69}:
-\[
-  (11 - 5\theta)\,b \;\le\; 2 - 2\theta + \frac{2+\theta}{2} \;=\; 3 - \frac{3}{2}\theta.
-\]
-With $\theta = 7/32$, this becomes $\frac{317}{32} b \le \frac{171}{64}$,
-yielding the exact rational extremizer
+Balancing $u_2 = u_3$ and $\rho_{\max} = 2u_2$, the binding constraint
+of~\eqref{eq:pascadi-69} at $\rho = 1/2$ is
+$(11 - 5\theta)u_2 \le 3 - \frac{3}{2}\theta$, i.e.,
+$\frac{317}{32} u_2 \le \frac{171}{64}$, yielding the exact rational extremizer
 \begin{align*}
-  b^* = c^* &= \frac{171}{634} = 0.26971608\dots, &
-  a^* &= 1 - 2 b^* = \frac{146}{317} = 0.46056782\dots,\\
+  u_2^* = u_3^* &= \frac{171}{634} = 0.26971608\dots, &
+  u_1^* &= 1 - 2 u_2^* = \frac{146}{317} = 0.46056782\dots,\\
   \rho^* &= \frac{171}{317} = 0.53943217\dots, &
-  \frac{1}{b^*} &= \frac{634}{171} = 3.70760233\dots.
+  \frac{1}{u_2^*} &= \frac{634}{171} = 3.70760233\dots.
 \end{align*}
-
-Perturbing slightly inside the feasible polytope, take the exact rational values
-\[
-  a = 0.46058, \qquad b = c = 0.26971, \qquad \eps = 10^{-6}, \qquad
-  \rho_{\mathrm{lo}} = 0.49999, \qquad \rho_{\mathrm{hi}} = 0.53941.
-\]
-Since every constraint in~\eqref{eq:pascadi-69} is affine in $\rho$, checking
-both endpoints $\rho = \rho_{\mathrm{lo}}$ and $\rho = \rho_{\mathrm{hi}}$
-certifies~\eqref{eq:pascadi-69} for all $\rho \in [0.49999, 0.53941]$; exact
-rational arithmetic in \texttt{certify\_all\_exponents.py} confirms strict
-positive slack ($\ge 3.7\times 10^{-5}$ at $\rho_{\mathrm{lo}}$ and
-$\ge 9\times 10^{-6}$ at $\rho_{\mathrm{hi}}$) in all six inequalities.
-
-\subsection{Eliminating non-principal characters in \texorpdfstring{$\omega_\eps(k; r)$}{omega\_eps(k; r)}}
-Take $\alpha_m = \one_{m \text{ prime}}$, $\beta_n = \one_{n \text{ prime}}$,
-$\gamma_\ell = \one_{\ell \text{ prime}}$, and $a_1 = -2h$, $a_2 = 1$ in~\eqref{eq:pascadi-prop63}.
-We must replace $\omega_\eps(mn\ell \overline{a_1}; r)$ by its principal term
-$1$. Note first that dropping the coprimality condition $(p_1 p_2 p_3, r) = 1$
-changes the inner sum by $O(x^{1 - 0.269})$ per modulus $r$, contributing
-$O(x^{0.74} \log x)$ overall. Next, write
-\[
-  \Delta_{\mathrm{np}}(R) \;:=\;
-  \sum_{\substack{r \sim R \\ (r, 2h)=1}} \frac{1}{\varphi(r)}
-  \sum_{\substack{1 < q_0 \le x^\eps \\ q_0 \mid r}}
-  \sum_{\chi \pmod{q_0}}^*
-  \left|\sum_{p_1 \sim M} \chi(p_1)\right|
-  \left|\sum_{p_2 \sim N_0} \chi(p_2)\right|
-  \left|\sum_{p_3 \sim L} \chi(p_3)\right|.
-\]
-Interchanging sums and using $\sum_{r \sim R,\, q_0 \mid r} \varphi(r)^{-1}
-\ll (\log\log x)/\varphi(q_0)$, we split the conductor $q_0 \in (1, x^\eps]$
-at $Q_* := (\log x)^B$ for an arbitrary $B > 10$:
-\begin{itemize}
-\item For $1 < q_0 \le Q_*$, the Siegel--Walfisz theorem bounds
-$\bigl|\sum_{p_1 \sim M} \chi(p_1)\bigr| \ll_{A'} M (\log x)^{-A'}$ for every
-$A' > 0$, while trivially $\bigl|\sum_{p_2 \sim N_0}\bigr| \le N_0$ and
-$\bigl|\sum_{p_3 \sim L}\bigr| \le L$. Summing over $q_0 \le Q_*$ and
-$\varphi(q_0)$ characters gives $\ll_{A'} x (\log x)^{B + 1 - A'} \ll_A x (\log x)^{-A}$
-upon choosing $A' = A + B + 1$.
-\item For $Q_* < q_0 \le x^\eps$, split into dyadic ranges $q_0 \sim Q_0$.
-Bounding $\bigl|\sum_{p_1 \sim M} \chi(p_1)\bigr| \le M$ trivially and applying
-Cauchy--Schwarz followed by the multiplicative large sieve
-(noting $Q_0^2 \le x^{2\eps} \ll \min(N_0, L)$ as $\eps = 10^{-6}$ and
-$b = c = 0.26971$), we obtain
-\begin{align*}
-  \frac{M}{Q_0} \sum_{q_0 \sim Q_0} \sum_{\chi \pmod{q_0}}^*
-  \left|\sum_{p_2 \sim N_0} \chi(p_2)\right|
-  \left|\sum_{p_3 \sim L} \chi(p_3)\right|
-  &\;\le\; \frac{M}{Q_0}\bigl((N_0 + Q_0^2)\,N_0\bigr)^{1/2}
-                       \bigl((L + Q_0^2)\,L\bigr)^{1/2}\\
-  &\;\ll\; \frac{M N_0 L}{Q_0} \;=\; \frac{x}{Q_0}.
-\end{align*}
-Summing over dyadic $Q_0 \in [Q_*, x^\eps]$ gives
-$\Delta_{\mathrm{np}}(R) \ll (\log\log x)\, x / (\log x)^B$.
-\end{itemize}
+Choosing $u_1 = 0.46058$, $u_2 = u_3 = 0.26971$, $\eps = 10^{-6}$,
+$\rho_{\mathrm{lo}} = 0.49999$, $\rho_{\mathrm{hi}} = 0.53941$, exact rational
+arithmetic verifies strict positive slack in all six constraints
+of~\eqref{eq:pascadi-69} at both endpoints $\rho_{\mathrm{lo}}$ and
+$\rho_{\mathrm{hi}}$ (hence across all $\rho \in [0.49999, 0.53941]$).
 
 \begin{proof}[Proof of Theorem~\ref{thm:3d}]
-Combining~\eqref{eq:pascadi-prop63} with the bound on $\Delta_{\mathrm{np}}(R)$
-across all $O(\log x)$ dyadic ranges $R \in [x^{0.49999}, x^{0.53941}]$---and
-covering all moduli $r \le x^{1/2}(\log x)^{-B_0}$ (which strictly overlaps
-$x^{0.49999}$) by the classical Bombieri--Vinogradov theorem for the Type~II
-convolution $\one_{p_1 \sim M} * (\one_{p_2 \sim N_0} * \one_{p_3 \sim L})$
-(e.g.~\cite[Theorem~17.4]{OperaDeCribro}, saving arbitrary powers of $\log x$)---we
-conclude that for every $A > 0$,
-\begin{equation}\label{eq:3d-bv}
+Take $\alpha_m, \beta_n, \gamma_\ell$ to be prime indicators. Removing the
+coprimality condition $(p_1 p_2 p_3, r) = 1$ changes the inner sum by
+$O(x^{0.74})$. For the non-principal characters $1 < q_0 \le x^\eps$ in
+$\omega_\eps$, interchanging sums with
+$\sum_{r \sim R,\, q_0 \mid r} \varphi(r)^{-1} \ll (\log\log x)/\varphi(q_0)$
+and splitting at $Q_* := (\log x)^B$:
+\begin{itemize}
+\item For $1 < q_0 \le Q_*$, Siegel--Walfisz on $p_1 \sim M$ saves
+$(\log x)^{-A'}$, yielding $\ll_A x (\log x)^{-A}$ upon choosing $A' = A+B+1$.
+\item For dyadic $Q_0 \in [Q_*, x^\eps]$, bounding $\bigl|\sum_{p_1 \sim M} \chi(p_1)\bigr| \le M$
+and applying Cauchy--Schwarz plus the multiplicative large sieve (noting
+$Q_0^2 \le x^{2\eps} \ll \min(N_0, L)$) gives
+\[
+  \frac{M}{Q_0}\bigl((N_0 + Q_0^2)N_0\bigr)^{1/2}\bigl((L + Q_0^2)L\bigr)^{1/2}
+  \;\ll\; \frac{x}{Q_0},
+\]
+summing to $\ll (\log\log x)\,x/(\log x)^B$.
+\end{itemize}
+Combining~\eqref{eq:pascadi-prop63} across all $O(\log x)$ dyadic ranges
+$R \in [x^{0.49999}, x^{0.53941}]$ with the Bombieri--Vinogradov theorem for
+Type~II convolutions~\cite[Theorem~17.4]{OperaDeCribro} on
+$r \le x^{1/2}(\log x)^{-B_0}$ (strictly overlapping $x^{0.49999}$) gives, for
+every $A > 0$,
+\[
   \sum_{\substack{d \le D \\ (d, 2h)=1}} \mu^2(d)\,
   \left|\, |\cC_d| - \frac{|\cC|}{\varphi(d)} \,\right|
   \;\ll_{h,A}\; \frac{N}{(\log N)^A},
-  \qquad D \;:=\; x^{0.53941}.
-\end{equation}
-We now apply the classical one-dimensional linear lower-bound sieve
-(e.g.~\cite[Theorem~11.12]{OperaDeCribro}) to $\cC$ at level $D = x^{0.53941}$
-with sifting limit $z := N^{\varpi_{\mathrm{3D}}}$, where
-$\varpi_{\mathrm{3D}} := 0.26969$. No well-factorability is required because
-the remainder is controlled in absolute value by~\eqref{eq:3d-bv}. The sifting
-parameter is
-\[
-  s \;=\; \frac{\log D}{\log z}
-  \;=\; \frac{0.53941}{0.26969} + O\!\left(\frac{1}{\log N}\right)
-  \;=\; 2.000111\dots + o(1) \;>\; 2,
+  \qquad D := x^{0.53941}.
 \]
-so $f_1(s) = 2e^\gamma s^{-1}\log(s-1) > 0$. Consequently,
-\[
-  S(\cC, N^{\varpi_{\mathrm{3D}}}) \;\gg_h\; |\cC|\, V_{2h}(N^{\varpi_{\mathrm{3D}}})
-  \;\gg_h\; \frac{N}{(\log N)^4}.
-\]
-Since $b = c = 0.26971 > \varpi_{\mathrm{3D}} = 0.26969$, for all sufficiently
-large $N$ every surviving integer $m = p_1 p_2 p_3$ satisfies
-$\lpf(m) > (N/8)^{0.26971} > N^{0.26969}$ and $\lpf(m+2h) \ge N^{0.26969}$
-(with at most $O(N^{1-0.26969}) = o(N/(\log N)^4)$ elements divisible by
-$N^{0.26969}$ should it be prime), establishing~\eqref{eq:thm-3d-rough}. Finally, applying
-Proposition~\ref{prop:reduction}(b) with $\varpi = 0.26969$ and $\ell = 2$ gives
-\[
-  J^{(2h)}(k) \;\ll_h\; k^{1/0.26969}\,(\log(k+2))^{2/0.26969} \;\ll_h\; k^{3.708},
-\]
-because $1/0.26969 = 3.707961\dots < 3.708$ absorbs the logarithmic factor.
+Applying the classical one-dimensional linear lower-bound
+sieve~\cite[Theorem~11.12]{OperaDeCribro} (no well-factorability needed) at
+$z = N^{0.26969}$ has parameter $s = 0.53941/0.26969 + o(1) = 2.00011\dots > 2$,
+so $S(\cC, N^{0.26969}) \gg_h N/(\log N)^4$. Since $u_2 = u_3 = 0.26971 > 0.26969$,
+Proposition~\ref{prop:reduction}(b) with $\ell = 2$ gives
+$J^{(2h)}(k) \ll_h k^{1/0.26969}(\log(k+2))^{2/0.26969} \ll_h k^{3.708}$.
 \end{proof}
 
-\begin{remark}[Role of dimension $d = 3$]\label{rem:3d-geom}
-For a $d$-prime product $m = p_1 \cdots p_d \le N$, the geometric ceiling
-$\lpf(m) \le N^{1/d}$ immediately forces any exponent derived from
-Proposition~\ref{prop:reduction}(b) to satisfy $1/\varpi \ge d$. Hence no
-$d \ge 4$ prime volume can beat Salazar's exponent $4$, whereas for $d = 2$
-no analogous unconditional absolute-value convolution estimate of the
-form~\cite[Proposition~6.3]{Pascadi2025} applies directly to products of two
-primes without well-factorability. Dimension $d = 3$ is thus the natural
-setting where $1/d = 1/3$ leaves room below $4$ and Pascadi's triple-convolution
-theorem breaks the square-root barrier in absolute value.
+\begin{remark}[Geometry of dimension $d = 3$]\label{rem:3d-geom}
+For a $d$-prime product $m = p_1\cdots p_d \le N$, the geometric ceiling
+$\lpf(m) \le N^{1/d}$ forces $1/\varpi \ge d$, immediately ruling out $d \ge 4$
+for improving exponent $4$. Dimension $d = 3$ is the exact triple-convolution
+setting matched to Pascadi's absolute-value estimate~\cite[Proposition~6.3]{Pascadi2025}.
 \end{remark}
 
 % ============================================================================
-\section{Structural Boundaries and Obstructions}\label{sec:barriers}
+\section{Half-Dimensional Collapse and Structural Barriers}\label{sec:barriers}
 % ============================================================================
 
-We briefly record three structural boundaries clarifying the scope of
-Theorems~\ref{thm:goldbach}--\ref{thm:3d} and the limits of the method.
-
-\begin{enumerate}
-\item \emph{Insufficiency of Bombieri--Vinogradov within this sieve framework.}
-With a constant level of distribution $\bvartheta = 1/2$, Buchstab's identity
-for the linear sieve gives
+\begin{proof}[Proof of Proposition~\ref{prop:half-dim}]
+Consider $\cA_3 := \{p + 2 : p \le N,\; p \equiv 3 \pmod 4\}$, which has size
+$|\cA_3| = \pi(N; 4, 3) \sim N/(2\log N)$, and fix a small constant
+$\delta \in (0, 1/16)$. We sift $\cA_3$ by all primes $q \equiv 3 \pmod 4$
+with $q < z := N^{1/2 - 2\delta}$. This is a half-dimensional sieve
+($\kappa = 1/2$, sifting limit $\beta_{1/2} = 1$; see
+Iwaniec~\cite{Iwaniec1972}, Motohashi~\cite{Motohashi1973},
+and~\cite[Chapter~14]{OperaDeCribro}). By the Bombieri--Vinogradov theorem
+alone, the remainder term is controlled up to level $D := N^{1/2}/(\log N)^B$
+(requiring no well-factorability of the $\kappa = 1/2$ weights). The sifting
+parameter is
 \[
-  \int_{1/8}^{1/4} \frac{F_1((1/2 - u)/u)}{e^\gamma u^2}\,du
-  \;=\; \int_{1/8}^{1/4} \frac{2}{u(1/2 - u)}\,du
-  \;=\; 4\log 3
-  \;=\; \frac{f_1(4)}{e^\gamma \cdot (1/8)},
+  s \;=\; \frac{\log D}{\log z}
+  \;=\; \frac{1/2 - o(1)}{1/2 - 2\delta}
+  \;=\; 1 + 4\delta + O(\delta^2) + o(1),
 \]
-so $L_0 - U$ vanishes identically at $u = 1/4$. To cross $u = 1/4$ using
-Chen--Iwaniec switching at BV level ($C_{\mathrm{sw}} = 4$), the switched
-integrand $4\,\omega(1/u - 1)/u^2$ would have to dip below $2/(u(1/2-u))$ for
-some $u < 1/4$. However, at $u = 1/4$ one has
-$2/(u(1/2-u)) = 32$ whereas
-$4\,\omega(3)/(1/4)^2 = 64\cdot \frac{1+\log 2}{3} = 36.120\dots > 32$ (and the
-ratio increases further for $u < 1/4$). Thus, within the linear-sieve, Buchstab,
-and single-switching framework used here, breaking Salazar's $k^{4+\eps}$
-genuinely requires equidistribution beyond $\bvartheta = 1/2$ (cf.\ also
-Type~II prime-producing sieves~\cite{FordMaynard2024} as a separate direction).
+and the half-dimensional lower-sieve function satisfies
+$f_{1/2}(s) = \frac{2e^{\gamma/2}}{\sqrt{\pi s}}\int_1^s \frac{dt}{\sqrt{t(t-1)}} \asymp \sqrt{s - 1} \asymp \sqrt{\delta}$
+as $\delta \to 0^+$~\cite[Section~14.3]{OperaDeCribro}. Since the local sifting
+product satisfies $V_{1/2}(z) = \prod_{q < z,\, q \equiv 3 \pmod 4}(1 - (q-1)^{-1}) \asymp (\log N)^{-1/2}$,
+the half-dimensional lower sieve yields a constant $c_1 > 0$ (independent of
+$\delta$) such that
+\begin{equation}\label{eq:half-dim-lb}
+  \#\bigl\{\, p \le N \;:\; p \equiv 3 \pmod 4,\;
+  q \mid (p+2),\; q \equiv 3 \pmod 4 \implies q \ge z \,\bigr\}
+  \;\ge\; c_1\,\sqrt{\delta}\,\frac{N}{(\log N)^{3/2}}.
+\end{equation}
 
-\item \emph{Arbitrary-shift two-residue covers and a heuristic BBMST obstruction.}
-If the fixed congruence $n(n+2h) \equiv 0 \pmod p$ is replaced by an
-\emph{arbitrary} pair of forbidden residues $\{a_p, b_p\} \pmod p$ for each
-prime $p \mid P$, one obtains the two-residue Jacobsthal function $j_2(P_r)$,
-where prime-distribution methods do not apply because the residue classes vary
-arbitrarily across moduli. Here the two-dimensional Diamond--Halberstam--Richert
-lower sieve~\cite{DiamondHalberstam2008} yields the sifting limit
-$\beta_2 = 4.26645\dots$. Heuristically, trying to adapt the distortion method
-of Balister, Bollob\'as, Morris, Sahasrabudhe, and Tiba (BBMST)~\cite{BBMST2022}
-together with the additive large sieve to finite intervals encounters a
-dimension-$\kappa$ scaling obstacle: whereas for $\kappa = 1$ (ordinary
-covering systems) the second-moment discrepancy over a dyadic block
-$p \in (Q, 2Q]$ stays $O(1)$ relative to the uncovered density, for
-$\kappa = 2$ the extra factor of $\log Q$ in the two-residue variance
-heuristically introduces a $\sqrt{\log Q}$ growth that obstructs a uniform
-distortion constant across dyadic blocks.
+Every surviving $p \equiv 3 \pmod 4$ has $p + 2 \equiv 1 \pmod 4$, so the
+number of prime factors $q \equiv 3 \pmod 4$ dividing $p + 2$ (counted with
+multiplicity) is even. Since $z^4 = N^{2 - 8\delta} > N + 2$, a surviving
+$p + 2$ either has \emph{zero} prime factors $q \equiv 3 \pmod 4$ at all
+(i.e., $p + 2 = x^2 + y^2$ is a primitive sum of two squares), or factors as
+$p + 2 = m q_1 q_2$ with primes $q_1, q_2 \equiv 3 \pmod 4$ obeying
+$z \le q_1 \le q_2$ and an odd integer $m \le (N + 2)/z^2 \le 2 N^{4\delta}$
+all of whose prime factors are $\equiv 1 \pmod 4$.
 
+To bound the bad count $p + 2 = m q_1 q_2$, fix $m \le 2 N^{4\delta}$ and a
+prime $q_1 \in [z, \sqrt{(N+2)/m}]$. Then $Y := (N+2)/(m q_1) \ge \frac{1}{\sqrt{2}}N^{1/2-2\delta} \gg N^{1/4}$,
+and the two-dimensional Selberg upper-bound
+sieve~\cite[Theorem~5.7]{HalberstamRichert1974} on $\{q_2(m q_1 q_2 - 2) : q_2 \le Y\}$
+bounds the number of primes $q_2 \le Y$ with $p = m q_1 q_2 - 2$ prime by
+\[
+  \ll\; \frac{Y}{(\log Y)^2}\,\frac{m}{\varphi(m)}
+  \;\ll\; \frac{N}{q_1\,\varphi(m)\,(\log N)^2}
+\]
+(as $(1 - 1/q_1)^{-1} = 1 + o(1)$). Summing over $q_1 \in [N^{1/2-2\delta}, N^{1/2}]$
+contributes $\sum_{q_1} 1/q_1 \ll \log\frac{1/2}{1/2 - 2\delta} \ll \delta$,
+while summing over odd $m \le 2 N^{4\delta}$ with all prime factors
+$\equiv 1 \pmod 4$ contributes
+\[
+  \sum_{\substack{m \le 2 N^{4\delta} \\ r \mid m \implies r \equiv 1 \pmod 4}}
+  \frac{1}{\varphi(m)}
+  \;\le\; \prod_{\substack{r \le 2 N^{4\delta} \\ r \equiv 1 \pmod 4}}
+  \left(1 - \frac{1}{r - 1}\right)^{-1}
+  \;\ll\; \sqrt{\log(2 N^{4\delta})}
+  \;\ll\; \sqrt{\delta}\,\sqrt{\log N}.
+\]
+Hence the bad count is at most $C_2\,\delta^{3/2}\,N/(\log N)^{3/2}$ for an
+absolute constant $C_2 > 0$. Fixing $\delta > 0$ small enough that
+$c_1\sqrt{\delta} > 2 C_2 \delta^{3/2}$ combines with~\eqref{eq:half-dim-lb} to
+produce at least $c_0 N/(\log N)^{3/2}$ primes $p \le N$, $p \equiv 3 \pmod 4$,
+such that $p + 2$ has no prime factor $q \equiv 3 \pmod 4$ at all.
+
+Any squarefree $P$ supported on at most $k$ primes $q \equiv 3 \pmod 4$ can
+eliminate a surviving pair $(p, p+2)$ only via $q \mid p \iff p = q$, removing
+at most $k$ elements. Thus $g_P^{(2)}(N) \ge 1$ whenever
+$c_0 N / (\log N)^{3/2} > k$, proving $J_{3\bmod 4}^{(2)}(k) \ll k(\log k)^{3/2}$.
+\end{proof}
+
+\begin{remark}[Limitation of pointwise additive fractional weights]\label{rem:frac-weights}
+A natural attempt to beat $1/\varpi_1$ without changing the sifted set is to
+assign an additive fractional weight
+$w(n) := 1 - \sum_{N^{\varpi_1} < q < N^{\varpi_2},\, q \mid (N-n)} c(q)$
+($c(q) \in [0, 1]$) on $\cT_1 := \{n \in \cC : \lpf(N-n) > N^{\varpi_1}\}$
+($0 < \varpi_1 < \varpi_2 < 1/2$). However, if one bounds the positive weight
+removed by each noncolliding prime $q \in (N^{\varpi_1}, N^{\varpi_2})$ through
+the pointwise relaxation $w(n)_+ \le 1 - c(q)$ (multiplied by the local density
+$\#\{n \in \cT_1 : q \mid (N-n)\} \asymp q^{-1}\,\#\cT_1$), then matching the
+target loss $O(N^{-\varpi_2}\,\#\cT_1)$ forces
+$(1 - c(q))/q \ll N^{-\varpi_2}$, i.e.,
+$c(q) \ge 1 - O(q/N^{\varpi_2}) = 1 - o(1)$ for every fixed
+$\log q / \log N < \varpi_2$. Under this pointwise relaxation, additive
+fractional weights thus collapse to unweighted sifting at $N^{\varpi_2}$.
+\end{remark}
+
+We conclude by recording three additional structural boundaries:
+\begin{enumerate}
+\item \emph{Insufficiency of Bombieri--Vinogradov for prime pairs.} At constant
+level $\bvartheta = 1/2$, Buchstab's identity gives
+$\int_{1/8}^{1/4} F_1((1/2-u)/u)/(e^\gamma u^2)\,du = 4\log 3 = f_1(4)/(e^\gamma/8)$,
+while at $u = 1/4$ the BV switching integrand
+$4\omega(3)/(1/4)^2 = 64(1+\log 2)/3 = 36.120\dots$ strictly exceeds the
+unswitched prime integrand $2/(u(1/2-u)) = 32$. Thus, within the linear-sieve,
+Buchstab, and single-switching framework for \emph{primes alone}, breaking
+$k^{4+\eps}$ requires equidistribution beyond $\bvartheta = 1/2$---whereas
+enlarging the sifted set to $\cM^*(\varpi)$ multiplies the derivative at
+$u = 1/4^-$ by $\omega(4)/(1/4) \approx 2.244$ ($71.8 > 36.12$), explaining why
+Theorem~\ref{thm:rough-union}(a) breaks $4 + \eps$ down to $3.55$ with
+Bombieri--Vinogradov alone.
+\item \emph{Arbitrary two-residue covers and circle-counting limits.}
+Replacing fixed shifts by arbitrary forbidden pairs $\{r_p, s_p\} \pmod p$
+yields the two-residue covering problem $j_2(P_r)$, governed by the
+two-dimensional Diamond--Halberstam--Richert lower sieve
+($\beta_2 = 4.26645\dots$)~\cite{DiamondHalberstam2008}; heuristically,
+adapting the BBMST distortion method~\cite{BBMST2022} via the additive large
+sieve encounters a $\sqrt{\log Q}$ variance growth on dyadic blocks for
+$\kappa = 2$. Likewise, weighting $n$ by the circle representation count
+$r_2(n) = 4(1 * \chi_4)(n)$ (which enjoys level of distribution $2/3$ in
+arithmetic progressions; see Smith~\cite{Smith1968}) produces two roots
+$x \equiv \pm i y \pmod q$ for each $q \equiv 1 \pmod 4$, restoring effective
+dimension $\kappa_1 = \frac{1}{2}\cdot 2 = 1$ and combined dimension
+$\kappa = 2$ ($\beta_2 = 4.2665$).
 \item \emph{The Elliott--Halberstam parity ceiling at exponent $2$.}
-Assuming the full Elliott--Halberstam conjecture ($\bvartheta = 1 - \eps$
-with switching constant $C_{\mathrm{sw}} = 2$), the linear lower-bound sieve
-vanishes at $s = 2$ and Buchstab's identity saturates at $\varpi = 1/2$,
-producing both $J(k) \ll_\eps k^{2+\eps}$ and
-$J^{(2h)}(k) \ll_{h,\eps} k^{2+\eps}$ (cf.\ Table~\ref{tab:comparison}).
-By~\cite[Proposition~7.1]{Salazar2026}, forcing $g_{\Pi(N)}(N) \ge 1$ for the
-complete support up to $\sqrt{N}$ requires the sharper quantitative threshold
-$J(k) \le (1-\eta)(k\log k)^2$ (for some $\eta > 0$), which lies strictly below
-the parity ceiling $k^{2+\eps}$ (and, in particular, cannot be reached by any
-bound that loses the leading constant or an $\eps$-power).
+Assuming the full Elliott--Halberstam conjecture ($\bvartheta = 1 - \eps$), the
+linear lower-bound sieve saturates at $\varpi = 1/2$, producing
+$J(k), J^{(2h)}(k) \ll_\eps k^{2+\eps}$. By~\cite[Proposition~7.1]{Salazar2026},
+forcing $g_{\Pi(N)}(N) \ge 1$ requires $J(k) \le (1-\eta)(k\log k)^2$, lying
+strictly below the parity ceiling $k^{2+\eps}$.
 \end{enumerate}
 
 % ============================================================================
@@ -1260,12 +1500,6 @@ Invent.\ Math.\ \textbf{228} (2022), 377--414.
 E.~Bombieri, J.~B.~Friedlander, and H.~Iwaniec,
 \emph{Primes in arithmetic progressions to large moduli},
 Acta Math.\ \textbf{156} (1986), 203--251.
-
-\bibitem{Chen1973}
-J.-R.~Chen,
-\emph{On the representation of a larger even integer as the sum of a prime
-and the product of at most two primes},
-Sci.\ Sinica \textbf{16} (1973), 157--176.
 
 \bibitem{DiamondHalberstam2008}
 H.~G.~Diamond and H.~Halberstam,
@@ -1294,6 +1528,11 @@ H.~Halberstam and H.-E.~Richert,
 \emph{Sieve Methods},
 London Mathematical Society Monographs \textbf{4},
 Academic Press, London, 1974.
+
+\bibitem{Iwaniec1972}
+H.~Iwaniec,
+\emph{Primes of the type $\phi(x,y) + A$ where $\phi$ is a quadratic form},
+Acta Arith.\ \textbf{21} (1972), 203--234.
 
 \bibitem{Iwaniec1978}
 H.~Iwaniec,
@@ -1328,6 +1567,11 @@ J.~Maynard,
 \emph{Primes in arithmetic progressions to large moduli II: Well-factorable estimates},
 preprint (2020), \texttt{arXiv:2006.07088}.
 
+\bibitem{Motohashi1973}
+Y.~Motohashi,
+\emph{On the number of integers which are sums of two squares},
+Acta Arith.\ \textbf{23} (1973), 401--412.
+
 \bibitem{Pascadi2025}
 A.~Pascadi,
 \emph{On the exponents of distribution of primes and smooth numbers},
@@ -1343,6 +1587,11 @@ Zenodo preprint (November 2026),
 Andr\'es~M.~Salazar,
 \emph{Prime supports and vanishing in restricted coprime representations},
 preprint (November 2026), \texttt{arXiv:2611.10059}.
+
+\bibitem{Smith1968}
+R.~A.~Smith,
+\emph{The circle problem in an arithmetic progression},
+Canad.\ Math.\ Bull.\ \textbf{11} (1968), 175--184.
 
 \end{thebibliography}
 
