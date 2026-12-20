@@ -5,6 +5,14 @@
 **Preprint:** [`paper/jacobsthal_exponents.pdf`](paper/jacobsthal_exponents.pdf) (16 pages; LaTeX source [`paper/jacobsthal_exponents.tex`](paper/jacobsthal_exponents.tex))  
 **MSC 2020:** Primary 11N36; Secondary 11N35, 11P32, 11A07
 
+**Zenodo:** all versions [10.5281/zenodo.25442554](https://doi.org/10.5281/zenodo.25442554) · version `v1.0.0` [10.5281/zenodo.25442555](https://doi.org/10.5281/zenodo.25442555) ([record](https://zenodo.org/records/25442555)).
+
+| Zenodo file | Size (bytes) | md5 | Version |
+| --- | --- | --- | --- |
+| `jacobsthal_exponents.pdf` | 535660 | `c2c22fce5b348b83296b3d99ea865e21` | `v1.0.0` |
+| `jacobsthal_exponents.tex` | 71766 | `5b58d9df58abefa559af17560b0e2bfa` | `v1.0.0` |
+| `jacobsthal_exponents_v1.0.0.zip` | 506646 | `e0013dd8085de0fba44fe2aee808b2f0` | `v1.0.0` (`git archive` of [`cb64abf`](https://github.com/LeonardoArzeno/jacobsthal-sieve-exponents/tree/cb64abf)) |
+
 ## Overview
 
 This repository accompanies the preprint *"Improved Unconditional Exponents for the Goldbach and Shifted-Prime Jacobsthal Functions"*, improving the unconditional upper bound $J(k) \ll_\varepsilon k^{4+\varepsilon}$ of Salazar (`arXiv:2611.10059`, November 2026) for the restricted Goldbach Jacobsthal function $J(k)$, and establishing sharper exponents for the parallel fixed-shift function $J^{(2h)}(k)$ both with well-factorable linear-sieve weights and with factorability-free absolute-value triple-convolution estimates.
