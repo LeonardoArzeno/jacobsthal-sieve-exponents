@@ -9,6 +9,9 @@
 
 | Zenodo file | Size (bytes) | md5 | Version |
 | --- | --- | --- | --- |
+| `jacobsthal_exponents.pdf` | 631332 | `53fc0c9a3b6159e3820aa7665dcba6a7` | `v2.1.0` |
+| `jacobsthal_exponents.tex` | 88395 | `7b4ec8eba5c59d78e8394207712f44ec` | `v2.1.0` |
+| `jacobsthal_exponents_v2.1.0.zip` | 606311 | `4363abb7347b905691dd2be4332d1571` | `v2.1.0` (`git archive` of `04d8ff2`) |
 | `jacobsthal_exponents.pdf` | 627171 | `40ff1ec9a6d5c618cd81279dea28a6cc` | `v2.0.0` |
 | `jacobsthal_exponents.tex` | 87271 | `1d53dfad9ff19f5b913d8ee0b984d271` | `v2.0.0` |
 | `jacobsthal_exponents_v2.0.0.zip` | 598341 | `4351f291e851439315d987e3e9eb1935` | `v2.0.0` (`git archive` of [`e1c7517`](https://github.com/LeonardoArzeno/jacobsthal-sieve-exponents/tree/e1c7517)) |
